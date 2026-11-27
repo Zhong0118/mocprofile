@@ -372,6 +372,7 @@ html.js .no-js-only { display: none !important; }
   transition: color var(--dur-hover) var(--ease), background-color var(--dur-hover) var(--ease);
 }
 .nav-item:hover { color: var(--text); }
+.nav-item:hover:not([aria-current]) { background: color-mix(in srgb, var(--card) 72%, transparent); }
 .nav-item[aria-current] { color: var(--accent); font-weight: 700; }
 .nav-item > .nav-label { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 4px; }
 .nav-indicator {
@@ -393,6 +394,7 @@ html.js .no-js-only { display: none !important; }
   background: var(--surface);
 }
 .theme-switcher.in-drawer {
+  display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   width: 100%;
 }
@@ -455,6 +457,16 @@ html.js .no-js-only { display: none !important; }
 }
 .icon-button:hover { background: var(--surface); color: var(--text); }
 .icon-button:active { transform: scale(0.98); }
+.site-header .icon-button {
+  width: 38px;
+  height: 38px;
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--shadow-btn);
+}
+.site-header .icon-button:hover { border-color: var(--accent); color: var(--accent); background: var(--card); }
 
 .site-footer {
   margin-top: 48px;
@@ -685,6 +697,7 @@ html:not(.js) .site-header { position: static; }
   gap: 8px;
   padding: 10px 12px;
   border: 1px dashed var(--border-subtle);
+  background: var(--card);
   border-radius: var(--radius);
   color: var(--text-muted);
   font-size: 0.875rem;

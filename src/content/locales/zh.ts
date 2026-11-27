@@ -43,7 +43,7 @@ export const zh: LocaleContent = {
       research: '公开项目覆盖的三个方向，每个方向都对应可查看的仓库。',
       projects: '本地优先桌面工具、开源协作、研究原型与工程项目。日期为 GitHub 仓库创建月份，不代表项目真实起止时间。',
       skills: '只列出在公开项目中用到的技术，不标熟练度。选择一项可查看对应项目。',
-      repositories: '本人名下与上述项目对应的公开仓库，不含 fork（参与维护的上游项目见项目卡片）。不显示 star 数。',
+      repositories: '本人名下与公开项目对应的仓库（不含 fork，参与维护的上游项目见项目卡片），不展示 star 数。',
       cv: '在线简历与本站使用同一份数据，可直接打印为 A4。',
       contact: '目前通过 GitHub 和 MocLab 博客联系。',
     },
@@ -240,7 +240,7 @@ export const zh: LocaleContent = {
     intro:
       '我是 mocX（GitHub: Zhong0118），在 MocLab 博客记录技术笔记与项目实践。平时做本地优先的 Mac 桌面小工具（驻墨 InkPin、流沙 Sandglass、Workstack），参与维护 NeoRead，也研究 LLM Agent 的记忆管理、工具调用安全与多智能体协作。',
     about: [
-      '我是 mocX，在 GitHub 上以 Zhong0118 发布代码，在 MocLab 博客记录工具使用心得、项目复盘与研究笔记。这个页面只列出能在公开仓库中核对的内容；学位、导师、论文与经历在作者确认前不显示。',
+      '我是 mocX，在 GitHub 上以 Zhong0118 发布代码，在 MocLab 博客记录工具使用心得、项目复盘与研究笔记。',
       '最近主要在做两类事：一是自己每天会用的本地优先 Mac 桌面工具，包括驻墨 InkPin（原名 PinNote）、流沙 Sandglass 和 Workstack，同时作为贡献者参与维护由 @cynicalight 发起的 NeoRead；二是围绕 LLM Agent 的工具调用安全、记忆管理与多智能体协作做可运行的实验原型。',
     ],
     researchModel: [

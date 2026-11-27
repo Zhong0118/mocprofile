@@ -242,7 +242,7 @@ export const en: LocaleContent = {
     intro:
       'I am mocX (GitHub: Zhong0118) and keep technical notes on the MocLab blog. I build local-first Mac tools (InkPin, Sandglass, Workstack), contribute to NeoRead, and research LLM agent memory, tool-call safety and multi-agent collaboration.',
     about: [
-      'I publish code on GitHub as Zhong0118 and write workflow notes, project logs and tool guides on the MocLab blog. This page only lists what can be checked against public repositories; degree, advisor, publications and experience stay hidden until confirmed.',
+      'I am mocX. I publish code on GitHub as Zhong0118 and write workflow notes, project logs and tool guides on the MocLab blog.',
       'My recent work spans two tracks: local-first Mac desktop tools I rely on daily — InkPin (formerly PinNote), Sandglass and Workstack, plus contributing to NeoRead by @cynicalight — and runnable research prototypes around LLM agent tool-call safety, memory management and multi-agent collaboration.',
     ],
     researchModel: [

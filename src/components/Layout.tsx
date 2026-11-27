@@ -177,15 +177,15 @@ export function Layout({ children }: { children: ReactNode }) {
   useDocumentMeta();
 
   return (
-    <>
+    <div className="flex min-h-dvh flex-col">
       <a href="#main" className="skip-link">
         {t.ui.skipToContent}
       </a>
       <Header />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <RouteFrame key={pathname}>{children}</RouteFrame>
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
