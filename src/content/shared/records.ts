@@ -9,8 +9,8 @@ const modules = Object.fromEntries(MODULE_IDS.map((id) => [id, { enabled: true }
 >;
 
 export const site: SiteConfig = {
-  url: 'https://mocprofile.vercel.app',
-  updatedAt: '2026-10-28',
+  url: 'https://academic.moclab.top',
+  updatedAt: '2026-11-27',
   copyrightStartYear: 2026,
   modules,
 };
@@ -27,6 +27,6 @@ export const experience: Experience[] = [];
 export const awards: Award[] = [];
 
 export const cv: CvConfig = {
-  updatedAt: '2026-10-28',
-  // pdf: { zh: { href: '/files/cv-zh.pdf', updatedAt: '2026-10-28' } },
+  updatedAt: '2026-11-27',
+  // pdf: { zh: { href: '/files/cv-zh.pdf', updatedAt: '2026-11-27' } },
 };

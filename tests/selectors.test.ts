@@ -31,32 +31,38 @@ describe('modules', () => {
 
 describe('homepage selection', () => {
   it('features the author-selected projects in order, capped and never padded', () => {
-    expect(featuredProjects(content).map((p) => p.id)).toEqual(['agentguard-chain', 'evoteam', 'pinnote']);
+    expect(featuredProjects(content).map((p) => p.id)).toEqual(['pinnote', 'sandglass', 'workstack']);
     expect(pickFeatured([{ id: 'a' }, { id: 'b', homepageOrder: 2 }, { id: 'c', homepageOrder: 1 }], 3).map((i) => i.id)).toEqual(['c', 'b']);
     expect(featuredProjects(emptyContent)).toEqual([]);
   });
 
   it('orders the directory with featured projects first, then newest, and lists all of them', () => {
     const ids = allProjects(content).map((p) => p.id);
-    expect(ids.slice(0, 3)).toEqual(['agentguard-chain', 'evoteam', 'pinnote']);
+    expect(ids.slice(0, 3)).toEqual(['pinnote', 'sandglass', 'workstack']);
     expect(ids).toHaveLength(content.projects.length);
-    expect(allRepositories(content)[0].id).toBe('agentguard-chain');
+    expect(allRepositories(content)[0].id).toBe('pinnote');
   });
 
   it('looks up details in the full collection, not only the homepage pick', () => {
     expect(findProjectDetail(fixtureContent, 'fx-project-a')).toBeDefined();
     expect(findProjectDetail(fixtureContent, 'fx-project-b')).toBeUndefined();
-    expect(findProjectDetail(content, 'pinnote')).toBeUndefined();
+    expect(findProjectDetail(content, 'sandglass')).toBeUndefined();
   });
 });
 
 describe('project directory', () => {
   it('counts the type groups (engineering and competition share one)', () => {
-    expect(projectFilterCounts(content)).toEqual({ all: 8, research: 4, tool: 2, engineering: 2 });
+    expect(projectFilterCounts(content)).toEqual({ all: 12, research: 4, tool: 5, engineering: 3 });
   });
 
   it('filters by type and keyword over name, summary and stack', () => {
-    expect(filterProjects(content, 'zh', { type: 'tool', q: '' }).map((p) => p.id).sort()).toEqual(['paper-reader-skill', 'pinnote']);
+    expect(filterProjects(content, 'zh', { type: 'tool', q: '' }).map((p) => p.id).sort()).toEqual([
+      'neoread',
+      'paper-reader-skill',
+      'pinnote',
+      'sandglass',
+      'workstack',
+    ]);
     expect(filterProjects(content, 'en', { type: 'all', q: 'rust' }).map((p) => p.id)).toEqual(['pinnote']);
     expect(filterProjects(content, 'zh', { type: 'all', q: '便签' }).map((p) => p.id)).toEqual(['pinnote']);
     expect(filterProjects(content, 'en', { type: 'research', q: 'sqlite  pydantic' }).map((p) => p.id).sort()).toEqual(['evoteam', 'mars']);
@@ -74,15 +80,15 @@ describe('project directory', () => {
   });
 
   it('filters repositories by language', () => {
-    expect(filterRepositories(content, 'zh', { q: '', lang: 'Rust' }).map((r) => r.id)).toEqual(['pinnote']);
-    expect(filterRepositories(content, 'zh', { q: '', lang: '' })).toHaveLength(8);
+    expect(filterRepositories(content, 'zh', { q: '', lang: 'Rust' }).map((r) => r.id).sort()).toEqual(['pinnote', 'sandglass']);
+    expect(filterRepositories(content, 'zh', { q: '', lang: '' })).toHaveLength(11);
   });
 });
 
 describe('evidence and relations', () => {
   it('links every skill to the projects that use it', () => {
-    expect(skillEvidence(content, 'rust').map((p) => p.id)).toEqual(['pinnote']);
-    expect(skillEvidence(content, 'sqlite').map((p) => p.id).sort()).toEqual(['evoteam', 'mars']);
+    expect(skillEvidence(content, 'rust').map((p) => p.id).sort()).toEqual(['pinnote', 'sandglass']);
+    expect(skillEvidence(content, 'sqlite').map((p) => p.id).sort()).toEqual(['evoteam', 'examsetting', 'mars', 'sandglass']);
   });
 
   it('suggests related projects without the project itself', () => {

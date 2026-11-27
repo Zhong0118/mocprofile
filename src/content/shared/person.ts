@@ -7,14 +7,13 @@ export const person: Person = {
   handle: 'Zhong0118',
   links: {
     github: 'https://github.com/Zhong0118',
-    blog: 'https://moclab.top',
+    blog: 'https://www.moclab.top',
   },
 };
 
-// Research directions. Each one points at public work that shows the interest; locale texts use
-// "关注 / looks at", not claims of finished research.
+// Research & engineering directions. Each one points at public work that backs it.
 export const directions: ResearchDirection[] = [
-  { id: 'agent-security', projectIds: ['agentguard-chain'] },
+  { id: 'local-tools', projectIds: ['pinnote', 'sandglass', 'workstack', 'neoread'] },
+  { id: 'agent-security', projectIds: ['agentguard-chain', 'aigc-detector'] },
   { id: 'multi-agent', projectIds: ['evoteam', 'mars'] },
-  { id: 'aigc-attribution', projectIds: ['aigc-detector'] },
 ];

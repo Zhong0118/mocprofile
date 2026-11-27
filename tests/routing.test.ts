@@ -24,9 +24,9 @@ describe('route manifest', () => {
     expect(details.sort()).toEqual(expected.sort());
   });
 
-  it('has 16 public routes for the current content', () => {
-    expect(paths()).toHaveLength(16);
-    expect(new Set(paths()).size).toBe(16);
+  it('has 18 public routes for the current content', () => {
+    expect(paths()).toHaveLength(18);
+    expect(new Set(paths()).size).toBe(18);
   });
 
   it('drops index pages only when the module is switched off', () => {
@@ -36,7 +36,7 @@ describe('route manifest', () => {
   });
 
   it('removes the old template routes', () => {
-    for (const p of ['/papers/paper-001/', '/projects/project-001/', '/projects/pinnote/', '/cv.pdf', '/__content-review__/']) {
+    for (const p of ['/papers/paper-001/', '/projects/project-001/', '/projects/sandglass/', '/cv.pdf', '/__content-review__/']) {
       expect(matchRoute(content, p)).toBeUndefined();
     }
   });
@@ -66,7 +66,7 @@ describe('metadata', () => {
     const metas = manifest.map((e) => getPageMeta(content, e, e.locale));
     expect(new Set(metas.map((m) => m.title)).size).toBe(manifest.length);
     manifest.forEach((e, i) => {
-      expect(metas[i].canonical).toBe(`https://mocprofile.vercel.app${e.path}`);
+      expect(metas[i].canonical).toBe(`https://academic.moclab.top${e.path}`);
       expect(metas[i].lang).toBe(e.locale === 'zh' ? 'zh-CN' : 'en');
       expect(metas[i].alternates.map((a) => a.hreflang)).toEqual(['zh-CN', 'en', 'x-default']);
       expect(metas[i].description.length).toBeGreaterThan(10);
@@ -80,8 +80,8 @@ describe('metadata', () => {
       '@type': 'Person',
       name: 'mocX',
       alternateName: 'Zhong0118',
-      url: 'https://mocprofile.vercel.app/',
-      sameAs: ['https://github.com/Zhong0118', 'https://moclab.top'],
+      url: 'https://academic.moclab.top/',
+      sameAs: ['https://github.com/Zhong0118', 'https://www.moclab.top'],
     });
   });
 });

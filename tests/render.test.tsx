@@ -37,9 +37,9 @@ describe('server rendering', () => {
 
   it('features three projects, the first with a labelled schematic, and no nested links', () => {
     const html = render(content, '/');
-    expect(html).toContain('AgentGuard-Chain');
-    expect(html).toContain('EvoTeam');
-    expect(html).toContain('PinNote');
+    expect(html).toContain('驻墨 InkPin (PinNote)');
+    expect(html).toContain('流沙 · Sandglass');
+    expect(html).toContain('Workstack');
     expect(html).toContain('示意');
     for (const card of html.match(/<article[^>]*data-shared-role="card"[\s\S]*?<\/article>/g) ?? []) {
       expect(card).not.toMatch(/<a [^>]*>(?:(?!<\/a>)[\s\S])*<a /);
@@ -48,15 +48,15 @@ describe('server rendering', () => {
 
   it('renders English text under /en/', () => {
     const html = render(content, '/en/');
-    expect(html).toContain('Research directions');
+    expect(html).toContain('Focus areas');
     expect(html).toContain('No public entries listed');
-    expect(html).not.toContain('研究方向');
+    expect(html).not.toContain('关注方向');
   });
 
   it('renders the project directory with every project and the default filter state', () => {
     const html = render(content, '/projects/');
     for (const p of content.projects) expect(html).toContain(p.name);
-    expect(html).toContain('显示 8 / 8 项');
+    expect(html).toContain('显示 12 / 12 项');
     expect(html).toContain('aria-checked="true"');
   });
 
@@ -70,14 +70,14 @@ describe('server rendering', () => {
     const html = render(content, '/en/repositories/');
     for (const r of content.repositories) expect(html).toContain(r.name);
     expect(/\d[\d,.k]*\s*(stars?|forks?)\b|★/i.test(html)).toBe(false);
-    expect(html).toContain('read on 28 Oct 2026');
+    expect(html).toContain('read on 27 Nov 2026');
   });
 
   it('renders case studies with implemented / planned labels and README sources', () => {
     const html = render(content, '/projects/evoteam/');
     expect(html).toContain('已实现');
     expect(html).toContain('未完成 / 计划中');
-    expect(html).toContain('来源：仓库 README，查阅于 2026 年 10 月 28 日');
+    expect(html).toContain('来源：仓库 README，查阅于 2026 年 11 月 27 日');
     expect(html).toContain('本页目录');
     const agentguard = render(content, '/projects/agentguard-chain/');
     expect(agentguard).toContain('本站没有重新运行验证');
@@ -109,7 +109,7 @@ describe('server rendering', () => {
   });
 
   it('renders the not-found view for unknown, detail-less or dev-only paths', () => {
-    expect(render(content, '/projects/pinnote/')).toContain('页面不存在');
+    expect(render(content, '/projects/sandglass/')).toContain('页面不存在');
     expect(render(content, '/en/papers/paper-001/')).toContain('Page not found');
   });
 });

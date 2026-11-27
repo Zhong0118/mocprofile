@@ -1,11 +1,9 @@
 import type { LocaleContent, SourceNote } from '../types';
 
-// Project texts are translated from the Chinese READMEs of the same repositories.
-// They are pending review by the author (see docs/content-audit.md).
 const readme = (repo: string): SourceNote => ({
   label: 'repository README',
   url: `https://github.com/Zhong0118/${repo}`,
-  retrievedAt: '2026-10-28',
+  retrievedAt: '2026-11-27',
 });
 
 export const en: LocaleContent = {
@@ -31,7 +29,7 @@ export const en: LocaleContent = {
     theme: { label: 'Dark mode' },
     modules: {
       about: 'About',
-      research: 'Research directions',
+      research: 'Focus areas',
       projects: 'Projects',
       publications: 'Publications',
       skills: 'Skills',
@@ -42,11 +40,11 @@ export const en: LocaleContent = {
       contact: 'Contact',
     },
     moduleLead: {
-      research: 'Three directions covered by the public projects, each linked to repositories you can inspect.',
+      research: 'Three areas covered by the public projects, each linked to repositories you can inspect.',
       projects:
-        'Research prototypes, tools and engineering projects. Dates are GitHub repository creation months, not the actual project periods.',
+        'Local-first Mac tools, open-source contributions, research prototypes and engineering projects. Dates are GitHub repository creation months, not the actual project periods.',
       skills: 'Only technologies used in public projects, without proficiency levels. Select one to see where it is used.',
-      repositories: 'Public repositories behind the projects above, forks excluded. Star counts are not shown.',
+      repositories: 'Public non-fork repositories under Zhong0118 backing the projects above (upstream collaborations are linked from their project cards).',
       cv: 'The online CV uses the same data as this site and prints on A4.',
       contact: 'For now, reach me through GitHub or the MocLab blog.',
     },
@@ -59,11 +57,11 @@ export const en: LocaleContent = {
     hero: {
       primary: 'View projects',
       secondary: 'Online CV',
-      directionsLabel: 'Research directions',
-      mapLabel: 'Research directions and related projects',
-      mapCenter: 'LLM agents',
+      directionsLabel: 'Focus areas',
+      mapLabel: 'Focus areas and related projects',
+      mapCenter: 'Tools & Agents',
       relatedWork: 'Related projects',
-      viewAllInDirection: 'All directions',
+      viewAllInDirection: 'All areas',
     },
     more: {
       projects: (n) => `See all ${n} projects`,
@@ -83,7 +81,7 @@ export const en: LocaleContent = {
       pdf: 'PDF',
       code: 'Code',
       project: 'Project page',
-      demo: 'Demo',
+      demo: 'Homepage',
       release: 'Releases',
       detail: 'Details',
       bibtex: 'BibTeX',
@@ -227,11 +225,11 @@ export const en: LocaleContent = {
     meta: {
       homeTitle: (name, handle) => (handle ? `${name} (${handle}) · Personal homepage` : `${name} · Personal homepage`),
       homeDescription:
-        'Homepage of mocX (GitHub: Zhong0118): public projects, repositories and an online CV on agent security, multi-agent collaboration and AIGC detection.',
+        'mocX (GitHub: Zhong0118): building local-first Mac tools (InkPin, Sandglass, Workstack), NeoRead contributor, and LLM agent memory & safety projects.',
       pageTitle: (page, name) => `${page} · ${name}`,
-      aboutDescription: 'About mocX: research directions, way of working, skills and contact.',
+      aboutDescription: 'About mocX: focus areas, way of working, skills and contact.',
       projectsDescription:
-        'All public projects of mocX — research prototypes, tools, engineering and competition projects — filterable by type and keyword.',
+        'All public projects of mocX — local-first Mac tools, open-source contributions, research prototypes and engineering projects — filterable by type and keyword.',
       publicationsDescription: 'Publications of mocX, filterable by year, type and status.',
       repositoriesDescription: 'GitHub repositories of mocX behind the public projects, filterable by language.',
       cvTitle: (name) => `CV · ${name}`,
@@ -240,59 +238,122 @@ export const en: LocaleContent = {
   },
   person: {
     identity: ['Beijing University of Posts and Telecommunications · Beijing'],
-    tagline: ['Interested in the security and collaboration of LLM agents', 'Testing ideas with runnable prototypes and tools'],
+    tagline: ['Building local-first Mac tools I use every day', 'Researching LLM agent memory and safety'],
     intro:
-      'I publish code on GitHub as Zhong0118 and keep technical notes on the MocLab blog. Most recent public repositories deal with LLM agents: supervising tool calls, evolving multi-agent teams, and desktop and agent tools I use day to day.',
+      'I am mocX (GitHub: Zhong0118) and keep technical notes on the MocLab blog. I build local-first Mac tools (InkPin, Sandglass, Workstack), contribute to NeoRead, and research LLM agent memory, tool-call safety and multi-agent collaboration.',
     about: [
-      'I publish code on GitHub as Zhong0118 and keep technical notes and working logs on the MocLab blog. This page only lists what can be checked against public repositories; degree, advisor, publications and experience stay hidden until the author confirms them.',
-      'Recent public projects cover three directions: supervising LLM agents at tool-call time, multi-agent organisations that change based on execution evidence, and detecting and attributing AI-generated content. There are also a few desktop and agent tools I use myself.',
+      'I publish code on GitHub as Zhong0118 and write workflow notes, project logs and tool guides on the MocLab blog. This page only lists what can be checked against public repositories; degree, advisor, publications and experience stay hidden until confirmed.',
+      'My recent work spans two tracks: local-first Mac desktop tools I rely on daily — InkPin (formerly PinNote), Sandglass and Workstack, plus contributing to NeoRead by @cynicalight — and runnable research prototypes around LLM agent tool-call safety, memory management and multi-agent collaboration.',
     ],
     researchModel: [
       {
-        title: 'Define the problem',
-        text: 'Start by stating the risk or collaboration problem. AgentGuard-Chain, for example, puts the security boundary after a tool call is generated and before it runs.',
-        projectIds: ['agentguard-chain'],
+        title: 'Start from daily friction',
+        text: 'Turn recurring desktop friction into lightweight local-first Mac tools: edge-docked sticky notes, multi-project focus tracking, and per-project window workspaces.',
+        projectIds: ['pinnote', 'sandglass', 'workstack'],
       },
       {
-        title: 'Build a runnable prototype',
-        text: 'Turn the idea into the smallest system that runs: a security gateway, a strategy evolution loop, a memory store with provenance.',
+        title: 'Build runnable prototypes',
+        text: 'In agent safety and collaboration, test ideas through minimal systems: a tool-call security gateway, a strategy evolution loop, and a memory store with provenance.',
         projectIds: ['agentguard-chain', 'evoteam', 'mars'],
       },
       {
-        title: 'Check it with evidence',
-        text: 'Use scripted cases, unit tests or validation gates, and state the current status and limits in the README.',
-        projectIds: ['agentguard-chain', 'evoteam'],
+        title: 'Verify with tests and real runs',
+        text: 'Pair unit tests, automated builds and hands-on verification, and document current limits honestly in READMEs and release notes.',
+        projectIds: ['pinnote', 'workstack', 'agentguard-chain', 'evoteam'],
       },
       {
-        title: 'Write it down in public',
-        text: 'Code goes to GitHub; notes on process and tools go to the MocLab blog.',
+        title: 'Write and collaborate in public',
+        text: 'Publish source on GitHub, contribute PRs upstream, and document tools and notes on the MocLab blog.',
+        projectIds: ['neoread'],
       },
     ],
   },
   directions: {
+    'local-tools': {
+      label: 'Local-first Mac tools',
+      question: 'How can everyday sticky notes, multi-project tracking, window layouts and paper reading stay offline-first, fast and unobtrusive?',
+      approach: 'Build InkPin, Sandglass and Workstack with Tauri / Rust and Swift / SwiftUI, and contribute upstream to NeoRead.',
+    },
     'agent-security': {
-      label: 'Agent security',
-      question:
-        'How can tool calls generated by an LLM agent be checked for privilege abuse and multi-step risk chains before they actually run?',
-      approach:
-        'A security gateway between tool-call generation and execution audits, scores, blocks and logs file, command, API and outbound actions.',
+      label: 'Agent safety & detection',
+      question: 'How can LLM agent tool calls be audited for privilege abuse and multi-step risk chains before execution, and how can AI-generated content be attributed?',
+      approach: 'AgentGuard-Chain places a security gateway between tool-call generation and execution; aigc_detector explores detection and model attribution.',
     },
     'multi-agent': {
-      label: 'Multi-agent collaboration',
-      question:
-        'Can the roles and collaboration strategy of a multi-agent team change only after cross-task evidence and validation support it?',
-      approach:
-        'EvoTeam constrains evolution with versioned strategies and a validation gate; MARS tries to turn team discussions into memory with provenance.',
-    },
-    'aigc-attribution': {
-      label: 'AIGC detection and attribution',
-      question: 'How can we tell whether content was generated by a model, and which model it came from?',
-      approach:
-        'The aigc_detector repository is split into detection, provenance and ingestion modules; only its description is public so far, with no published results.',
+      label: 'Agent memory & collaboration',
+      question: 'Can multi-agent strategies evolve only after cross-task evidence and validation, and how can team discussions become provenance-backed memory?',
+      approach: 'EvoTeam constrains evolution with versioned strategies and a validation gate; MARS turns Feishu chats and notes into structured memory.',
     },
   },
   publications: {},
   projects: {
+    pinnote: {
+      role: 'Repository author',
+      roleNote:
+        'Renamed to InkPin (驻墨 InkPin) in v1.4.0; the GitHub repository and local data directory keep the PinNote identifier so existing users upgrade in place.',
+      summary:
+        'Local Markdown desktop sticky notes for macOS and Windows (formerly PinNote). Supports global quick capture, edge docking and hover capsules, inline todos and reminders, click-through reference mode, daily backups and local MCP integration, distributed via universal DMG and Homebrew tap.',
+      schematic: {
+        caption: 'Workflow from quick capture to edge docking, drawn from the repository README.',
+        steps: ['Quick capture hotkey', 'Parse todo / tag / reminder', 'Pin or click-through', 'Dock to screen edge', 'Hover actions & local MCP'],
+      },
+      sections: [
+        {
+          id: 'overview',
+          heading: 'Rename and positioning',
+          kind: 'context',
+          paragraphs: [
+            'Starting with version 1.4.0, the app is named InkPin (驻墨 InkPin, formerly PinNote) with a pixel-style icon and dot-grid paper aesthetic, while preserving the original app identifier and data directory for seamless upgrades.',
+          ],
+          source: readme('PinNote'),
+        },
+        {
+          id: 'implemented',
+          heading: 'Core features',
+          kind: 'implemented',
+          list: [
+            'Quick capture and edge docking: press ⌘⌥Space or Alt+Shift+Space to capture todos, tags and reminders; pin on desktop, switch to click-through reference mode, or dock into an interactive edge capsule.',
+            'Note center and editing: ⌘K command palette, cross-note todo summary, local activity heatmap, Markdown source toggle, code blocks and local images.',
+            'Local data and backups: all notes stay on disk with per-note version history, automatic daily backups (last 14 kept) and Markdown export with images.',
+            'Local MCP and distribution: opt-in local MCP server for AI clients; universal macOS DMG, Windows installers and Homebrew cask (zhong0118/tap/pinnote).',
+          ],
+          source: readme('PinNote'),
+        },
+        {
+          id: 'status',
+          heading: 'Current status',
+          kind: 'status',
+          paragraphs: [
+            'Latest release is v1.4.0. The README reports 140 Node tests and 37 Rust tests passing, with macOS window docking, themes and recovery checked in isolated builds; Windows multi-DPI native checks remain ongoing.',
+          ],
+          source: readme('PinNote'),
+        },
+      ],
+    },
+    sandglass: {
+      role: 'Repository author',
+      roleNote:
+        'Evolved from Layman-art/Research-Workbench (MIT) and rewritten as a native macOS Tauri 2 desktop application.',
+      summary:
+        'Local-first macOS workbench for advancing multiple long-term projects across stages, tasks and deliverables. Combines system-level focus timers, Gantt timelines, daily reflection cards, Markdown weekly reports, linked notes and three light/dark themes backed by local SQLite.',
+    },
+    workstack: {
+      role: 'Repository author',
+      summary:
+        'Native macOS window workspace built with Swift 6, SwiftUI and AppKit. Groups windows from different apps into cross-app tabs and split layouts per project, restoring layouts on demand with Focus, Arrange and Deep-Focus switching modes.',
+    },
+    neoread: {
+      role: 'Contributor',
+      roleNote:
+        'Not my own project — created and maintained by @cynicalight at cynicalight/NeoRead. I collaborate as a contributor with 12 merged PRs upstream as of 2026-11-27.',
+      summary:
+        'A local-first EPUB/PDF AI reader created by @cynicalight with separate book and paper libraries, side-by-side translation, annotations and AI assistance via Claude Code, Codex CLI and Kimi CLI. My merged PRs cover drag-to-reorder paper categories, column reordering and AND/OR tag filters, expanded Markdown notes autosave, full library migration, bookmark deletion and update/polling fixes.',
+    },
+    examsetting: {
+      role: 'Repository author',
+      summary:
+        'A local study and question-bank workbench (repository: examSetting) built with Vue 3, Flask and SQLite. Supports private PDF textbooks with source citations, manual or optional LLM question generation, practice snapshots, rule/agent tutoring and offline evaluation.',
+    },
     'agentguard-chain': {
       role: 'Repository author',
       roleNote:
@@ -416,11 +477,6 @@ Offline: Trigger → EvolutionManager → Attribution → Mutation → Candidate
         },
       ],
     },
-    pinnote: {
-      role: 'Repository author',
-      summary:
-        'A Markdown sticky note for the desktop that stays on screen, collapses into a small capsule and opens with a global shortcut. Installers are published on GitHub Releases; according to the README, the current development build has been verified on Apple Silicon macOS.',
-    },
     'multi-tenant-crm-builder': {
       role: 'Repository author',
       summary:
@@ -448,15 +504,18 @@ Offline: Trigger → EvolutionManager → Attribution → Mutation → Candidate
     },
   },
   repositories: {
+    pinnote: { summary: 'InkPin (formerly PinNote): local Markdown sticky notes for macOS and Windows with edge docking, todos, reminders and MCP.' },
+    sandglass: { summary: 'Sandglass: local-first macOS workbench for multi-project tracking, evolved from Layman-art/Research-Workbench.' },
+    workstack: { summary: 'Native macOS window workspace grouping cross-app windows into tabs and split layouts per project.' },
+    examsetting: { summary: 'ExamHub (examSetting): local study and question-bank workbench with PDF citations and optional AI tutoring.' },
     'agentguard-chain': { summary: 'Framework for assessing privilege risks and detecting behaviour chains in LLM agent tool calls.' },
     evoteam: { summary: 'Self-evolving multi-agent organisation system built on openJiuwen Core.' },
-    pinnote: { summary: 'Minimal on-screen Markdown sticky notes for Windows and macOS, with a global shortcut and export.' },
-    'multi-tenant-crm-builder': {
-      summary: 'Turns business processes kept in Excel into an online CRM with accounts, permissions and statistics.',
-    },
     mars: { summary: 'Agent memory engine based on Feishu group chats (local MVP).' },
     'aigc-detector': { summary: 'Detects AI-generated content and attributes it to source models.' },
     'paper-reader-skill': { summary: 'Agent skill for understanding, explaining and critiquing papers and keeping long-term notes.' },
+    'multi-tenant-crm-builder': {
+      summary: 'Turns business processes kept in Excel into an online CRM with accounts, permissions and statistics.',
+    },
     richeditor: { summary: 'China Software Cup entry: an intelligent rich-text editor for writing, study and office work.' },
   },
   experience: {},

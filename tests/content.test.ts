@@ -43,10 +43,10 @@ describe('production content', () => {
     expect(JSON.stringify(content)).not.toMatch(/[\w.+-]+@[\w-]+\.[\w.]+/);
   });
 
-  it('keeps one repository per listed project and only verified licenses', () => {
-    expect(content.repositories).toHaveLength(8);
-    expect(new Set(content.repositories.map((r) => r.url)).size).toBe(8);
-    expect(content.repositories.filter((r) => r.license).map((r) => r.id)).toEqual(['paper-reader-skill']);
+  it('keeps one repository per owned project and only verified licenses', () => {
+    expect(content.repositories).toHaveLength(11);
+    expect(new Set(content.repositories.map((r) => r.url)).size).toBe(11);
+    expect(content.repositories.filter((r) => r.license).map((r) => r.id).sort()).toEqual(['paper-reader-skill', 'sandglass']);
   });
 
   it('never imports test fixtures or the dev review page from production code', () => {

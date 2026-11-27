@@ -3,7 +3,7 @@ import type { LocaleContent, SourceNote } from '../types';
 const readme = (repo: string): SourceNote => ({
   label: '仓库 README',
   url: `https://github.com/Zhong0118/${repo}`,
-  retrievedAt: '2026-10-28',
+  retrievedAt: '2026-11-27',
 });
 
 export const zh: LocaleContent = {
@@ -29,7 +29,7 @@ export const zh: LocaleContent = {
     theme: { label: '深色模式' },
     modules: {
       about: '关于',
-      research: '研究方向',
+      research: '关注方向',
       projects: '项目',
       publications: '论文',
       skills: '技能',
@@ -41,9 +41,9 @@ export const zh: LocaleContent = {
     },
     moduleLead: {
       research: '公开项目覆盖的三个方向，每个方向都对应可查看的仓库。',
-      projects: '研究原型、工具与工程项目。日期为 GitHub 仓库创建月份，不代表项目真实起止时间。',
+      projects: '本地优先桌面工具、开源协作、研究原型与工程项目。日期为 GitHub 仓库创建月份，不代表项目真实起止时间。',
       skills: '只列出在公开项目中用到的技术，不标熟练度。选择一项可查看对应项目。',
-      repositories: '与上述项目一一对应的公开仓库，不含 fork。不显示 star 数。',
+      repositories: '本人名下与上述项目对应的公开仓库，不含 fork（参与维护的上游项目见项目卡片）。不显示 star 数。',
       cv: '在线简历与本站使用同一份数据，可直接打印为 A4。',
       contact: '目前通过 GitHub 和 MocLab 博客联系。',
     },
@@ -56,9 +56,9 @@ export const zh: LocaleContent = {
     hero: {
       primary: '查看项目',
       secondary: '在线 CV',
-      directionsLabel: '研究方向',
-      mapLabel: '研究方向与对应项目',
-      mapCenter: '大模型智能体',
+      directionsLabel: '关注方向',
+      mapLabel: '方向与对应项目',
+      mapCenter: '工具与智能体',
       relatedWork: '相关项目',
       viewAllInDirection: '查看全部方向',
     },
@@ -80,7 +80,7 @@ export const zh: LocaleContent = {
       pdf: 'PDF',
       code: '代码',
       project: '项目页',
-      demo: '演示',
+      demo: '主页',
       release: '发布版本',
       detail: '详情',
       bibtex: 'BibTeX',
@@ -224,10 +224,10 @@ export const zh: LocaleContent = {
     meta: {
       homeTitle: (name, handle) => (handle ? `${name}（${handle}）· 个人主页` : `${name} · 个人主页`),
       homeDescription:
-        'mocX（GitHub: Zhong0118）的个人主页：智能体安全、多智能体协作与 AIGC 识别方向的公开项目、开源仓库与在线 CV。',
+        'mocX（GitHub: Zhong0118）的个人主页：驻墨 InkPin、流沙 Sandglass、Workstack 等本地 Mac 小工具，NeoRead 参与维护，以及 LLM Agent 记忆与安全方向的公开项目。',
       pageTitle: (page, name) => `${page} · ${name}`,
-      aboutDescription: 'mocX 的简介、研究方向、工作方式、技能与联系方式。',
-      projectsDescription: 'mocX 的全部公开项目：研究原型、工具、工程与竞赛项目，可按类型和关键词筛选。',
+      aboutDescription: 'mocX 的简介、关注方向、工作方式、技能与联系方式。',
+      projectsDescription: 'mocX 的全部公开项目：本地优先桌面工具、开源协作、研究原型与工程项目，可按类型和关键词筛选。',
       publicationsDescription: 'mocX 的论文列表，可按年份、类型与状态筛选。',
       repositoriesDescription: 'mocX 在 GitHub 上与公开项目对应的仓库，可按语言筛选。',
       cvTitle: (name) => `简历 · ${name}`,
@@ -236,54 +236,120 @@ export const zh: LocaleContent = {
   },
   person: {
     identity: ['北京邮电大学 · 北京'],
-    tagline: ['关注大模型智能体的安全与协作', '用可运行的原型和工具检验想法'],
+    tagline: ['做每天自己会用的本地 Mac 小工具', '也研究 LLM Agent 的记忆与安全'],
     intro:
-      '我在 GitHub 上以 Zhong0118 发布代码，在 MocLab 博客记录技术笔记。近期的公开仓库多与大模型智能体有关：工具调用的安全监督、多智能体组织的演进，以及日常使用的桌面与 Agent 工具。',
+      '我是 mocX（GitHub: Zhong0118），在 MocLab 博客记录技术笔记与项目实践。平时做本地优先的 Mac 桌面小工具（驻墨 InkPin、流沙 Sandglass、Workstack），参与维护 NeoRead，也研究 LLM Agent 的记忆管理、工具调用安全与多智能体协作。',
     about: [
-      '我在 GitHub 上以 Zhong0118 发布代码，技术笔记和过程记录写在 MocLab 博客。这个页面只列出能在公开仓库中核对的内容；学位、导师、论文与经历在作者确认前不显示。',
-      '近期的公开项目集中在三个方向：LLM Agent 工具调用阶段的安全监督、依据执行证据演进的多智能体组织，以及 AIGC 内容的检测与溯源。此外也有一些自己日常使用的桌面与 Agent 工具。',
+      '我是 mocX，在 GitHub 上以 Zhong0118 发布代码，在 MocLab 博客记录工具使用心得、项目复盘与研究笔记。这个页面只列出能在公开仓库中核对的内容；学位、导师、论文与经历在作者确认前不显示。',
+      '最近主要在做两类事：一是自己每天会用的本地优先 Mac 桌面工具，包括驻墨 InkPin（原名 PinNote）、流沙 Sandglass 和 Workstack，同时作为贡献者参与维护由 @cynicalight 发起的 NeoRead；二是围绕 LLM Agent 的工具调用安全、记忆管理与多智能体协作做可运行的实验原型。',
     ],
     researchModel: [
       {
-        title: '界定问题',
-        text: '先写清要处理的风险或协作问题。例如 AgentGuard-Chain 把安全边界放在工具调用生成之后、真实执行之前。',
-        projectIds: ['agentguard-chain'],
+        title: '从日常高频痛点出发',
+        text: '先把每天卡手的真实场景拆清楚，做成数据全在本机的轻量桌面工具：速记贴边、多项目推进、跨应用窗口工作区。',
+        projectIds: ['pinnote', 'sandglass', 'workstack'],
       },
       {
         title: '做可运行的原型',
-        text: '用最小的可运行系统落地想法：安全网关、策略演进循环、带来源的记忆存储。',
+        text: '在 Agent 安全与协作方向，用最小可运行系统落地想法：工具调用安全网关、策略演进循环、带来源的记忆存储。',
         projectIds: ['agentguard-chain', 'evoteam', 'mars'],
       },
       {
-        title: '用证据检验',
-        text: '用脚本化用例、单元测试或验证门槛检查结果，并在 README 中写明当前状态与局限。',
-        projectIds: ['agentguard-chain', 'evoteam'],
+        title: '用测试与实机验收核对',
+        text: '配合单元测试、自动化构建和实机验证，在 README 和更新记录里写明当前状态与已知限制。',
+        projectIds: ['pinnote', 'workstack', 'agentguard-chain', 'evoteam'],
       },
       {
-        title: '公开记录',
-        text: '代码放在 GitHub，过程与工具笔记写在 MocLab 博客。',
+        title: '公开记录与协作',
+        text: '代码放在 GitHub，参与上游开源项目维护，过程与工具心得写在 MocLab 博客。',
+        projectIds: ['neoread'],
       },
     ],
   },
   directions: {
+    'local-tools': {
+      label: '本地 Mac 小工具',
+      question: '日常高频的便签速记、多项目推进、窗口排布与文献阅读，如何做到离线可用、响应快、不打断当前工作流？',
+      approach: '用 Tauri / Rust、Swift / SwiftUI 构建驻墨 InkPin、流沙 Sandglass 与 Workstack，并参与维护 NeoRead。',
+    },
     'agent-security': {
-      label: '智能体安全',
-      question: 'LLM Agent 生成的工具调用在真正执行之前，如何发现越权和跨多个步骤才显现的风险行为链？',
-      approach: '在工具调用与执行之间放置安全网关，对文件、命令、API 与外发行为做审计、评分、阻断和留证。',
+      label: 'Agent 安全与检测',
+      question: 'LLM Agent 生成的工具调用在真正执行之前，如何发现越权和跨步骤风险链？AI 生成内容如何检测与溯源？',
+      approach: '在 AgentGuard-Chain 中把安全边界放在工具调用与执行之间，同时在 aigc_detector 中探索检测与模型溯源。',
     },
     'multi-agent': {
-      label: '多智能体协作',
-      question: '多智能体团队的角色结构和协作策略，能否依据跨任务的执行证据、经过验证后再改变？',
-      approach: 'EvoTeam 用可版本化的 Strategy 和验证门槛约束演进；MARS 尝试把协作讨论整理成带来源的记忆。',
-    },
-    'aigc-attribution': {
-      label: 'AIGC 识别与溯源',
-      question: '如何判断一段内容是否由模型生成，并追溯它来自哪个模型？',
-      approach: 'aigc_detector 仓库按检测、溯源与数据接入划分模块；目前只公开了仓库描述，没有公开效果数据。',
+      label: 'Agent 记忆与协作',
+      question: '多智能体团队的策略如何基于跨任务证据受控演进？协作讨论如何沉淀为带来源的结构化记忆？',
+      approach: 'EvoTeam 用可版本化的 Strategy 与验证门槛约束演进；MARS 尝试把飞书群聊与讨论整理成带来源的记忆。',
     },
   },
   publications: {},
   projects: {
+    pinnote: {
+      role: '仓库作者',
+      roleNote: 'v1.4.0 起应用更名为「驻墨 InkPin」，GitHub 仓库名与本地数据目录仍沿用 PinNote 以便老用户平滑升级。',
+      summary:
+        'macOS 与 Windows 上的本地 Markdown 桌面便签（原名 PinNote）。支持全局快捷键速记、贴边收纳与悬停胶囊、正文待办与提醒、穿透参考模式、每日自动备份以及本地 MCP 集成，提供通用 DMG 与 Homebrew tap 安装。',
+      schematic: {
+        caption: '从速记到贴边收纳的使用路径，依据仓库 README 整理。',
+        steps: ['快捷键速记', '解析待办/标签/提醒', '贴屏置顶或穿透参考', '贴边收纳成胶囊', '悬停勾选与本地 MCP'],
+      },
+      sections: [
+        {
+          id: 'overview',
+          heading: '更名与定位',
+          kind: 'context',
+          paragraphs: [
+            '从 1.4.0 版本开始，应用正式更名为「驻墨 InkPin」（原名 PinNote），换上像素风图标与点阵纸纹外观，同时沿用原应用标识和便签数据目录，老用户通过 Releases 或 Homebrew 升级不会丢失数据。',
+          ],
+          source: readme('PinNote'),
+        },
+        {
+          id: 'implemented',
+          heading: '核心能力',
+          kind: 'implemented',
+          list: [
+            '速记与桌面贴边：按 ⌘⌥Space / Alt+Shift+Space 呼出速记，自动识别待办、标签与提醒；支持桌面置顶、穿透参考模式与贴边胶囊悬停交互。',
+            '便签中心与编辑：⌘K 命令面板、待办汇总、记录概览与近半年热力图，正文支持 Markdown 源码切换、代码块与本地图片混排。',
+            '本地数据与备份：全量数据存在本机，支持单张便签历史版本、每日自动备份（保留最近 14 份）与完整 Markdown 导出。',
+            '本地 MCP 与安装方式：可选开启本地 MCP 供 AI 客户端检索/写入便签；提供 macOS 通用 DMG、Windows 安装包与 Homebrew tap（zhong0118/tap/pinnote）。',
+          ],
+          source: readme('PinNote'),
+        },
+        {
+          id: 'status',
+          heading: '当前状态',
+          kind: 'status',
+          paragraphs: [
+            '最新版本为 v1.4.0，仓库 README 记录 140 项 Node 测试与 37 项 Rust 测试通过，已在 macOS 上完成核心窗口收起、恢复与主题检查；Windows 原生多屏与更新链路持续完善中。',
+          ],
+          source: readme('PinNote'),
+        },
+      ],
+    },
+    sandglass: {
+      role: '仓库作者',
+      roleNote: '由 Layman-art/Research-Workbench（MIT）发展而来，在其基础上重写为 macOS 原生的 Tauri 2 桌面应用。',
+      summary:
+        'macOS 本地优先的长期项目推进工作台，把多项目拆成阶段、任务与交付物，整合系统级专注计时、甘特时间轴、每日复盘沉淀卡、Markdown 周报与关联笔记，提供流沙、潮汐、星轨三套明暗主题，数据全部存在本机 SQLite。',
+    },
+    workstack: {
+      role: '仓库作者',
+      summary:
+        '原生 macOS 窗口工作台（Swift 6 + SwiftUI + AppKit）。按项目将不同应用的窗口组成跨应用标签和分屏布局，切换项目时一键聚焦、排布或专注恢复；支持全局搜索快捷键、布局模板与退出恢复。',
+    },
+    neoread: {
+      role: '参与维护 / 贡献者',
+      roleNote:
+        '非本人发起项目，原作者为 @cynicalight，上游仓库为 cynicalight/NeoRead。本人参与日常协作维护，截至 2026-11-27 已在上游合并 12 个 PR。',
+      summary:
+        '本地优先的 EPUB / PDF AI 阅读器，由 @cynicalight 发起维护，支持图书库与论文库分管、双语对照翻译、批注以及接入 Claude Code / Codex / Kimi CLI 的 AI 助读。本人主要贡献了论文分类拖拽换序、表格列拖拽与多标签筛选、展开式 Markdown 笔记自动保存、整库迁移、目录右键删书签及更新限流与空闲轮询优化。',
+    },
+    examsetting: {
+      role: '仓库作者',
+      summary:
+        '基于 Vue 3、Flask 与 SQLite 的本地学习与智能出题工作台（仓库名 examSetting）。支持私有 PDF 教材绑定原文出处、手工与可选模型出题、练习版本快照、规则与 Agent 教学教练及离线评测回放。',
+    },
     'agentguard-chain': {
       role: '仓库作者',
       roleNote: '仓库贡献者列表仅含本账号，这不等于独立完成；参赛名称与结果待作者补充。',
@@ -405,11 +471,6 @@ Dashboard`,
         },
       ],
     },
-    pinnote: {
-      role: '仓库作者',
-      summary:
-        '支持 Markdown 的桌面便签，可贴在屏幕上、收起成小胶囊，并通过全局快捷键呼出。安装包发布在 GitHub Releases；据 README，当前开发版已在 Apple Silicon macOS 上构建验证。',
-    },
     'multi-tenant-crm-builder': {
       role: '仓库作者',
       summary:
@@ -436,13 +497,16 @@ Dashboard`,
     },
   },
   repositories: {
+    pinnote: { summary: '驻墨 InkPin（原名 PinNote）：macOS 与 Windows 本地 Markdown 桌面便签，支持贴边收纳、正文待办、提醒与 MCP 集成。' },
+    sandglass: { summary: '流沙 · Sandglass：macOS 本地优先的长期项目推进工作台，由 Layman-art/Research-Workbench 发展而来。' },
+    workstack: { summary: '原生 macOS 窗口工作台：把不同应用的窗口组成标签和分屏，按项目一键恢复布局。' },
+    examsetting: { summary: 'ExamHub（examSetting）：支持 PDF 教材绑定、可选模型出题与教学教练的本地学习工作台。' },
     'agentguard-chain': { summary: '面向 LLM Agent 的工具调用越权风险评估与行为链检测框架。' },
     evoteam: { summary: '基于 openJiuwen Core 的自演进多智能体组织系统。' },
-    pinnote: { summary: '跨 Windows / macOS 的极简贴屏 Markdown 便签，支持快捷键呼出与导出。' },
-    'multi-tenant-crm-builder': { summary: '把散落在 Excel 中的业务流程变成带账号、权限和统计的在线 CRM。' },
     mars: { summary: '基于飞书群聊的 Agent 记忆管理引擎（本地 MVP）。' },
     'aigc-detector': { summary: '检测 AIGC 生成内容并做模型溯源。' },
     'paper-reader-skill': { summary: '读懂、讲解、批判论文并沉淀长期笔记的 Agent Skill。' },
+    'multi-tenant-crm-builder': { summary: '把散落在 Excel 中的业务流程变成带账号、权限和统计的在线 CRM。' },
     richeditor: { summary: '中国软件杯参赛项目：面向写作、学习和办公的智能富文本编辑器。' },
   },
   experience: {},

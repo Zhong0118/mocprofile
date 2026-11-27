@@ -1,10 +1,77 @@
 import type { Project } from '../types';
 
-// Facts come from the public repositories under github.com/Zhong0118 (non-fork, README and
-// repository metadata). `start` is the repository creation month, so every entry is marked
-// startKind "repository-created" and shown as such. `status` is only set where the README or
-// GitHub Releases states it. See docs/content-audit.md.
+// Facts come from the public repositories under github.com/Zhong0118 (and upstream cynicalight/NeoRead
+// where mocX is a contributor). `start` is the repository creation month, marked startKind
+// "repository-created". `status` is only set where the README or GitHub Releases states it.
 export const projects: Project[] = [
+  {
+    id: 'pinnote',
+    name: '驻墨 InkPin (PinNote)',
+    kind: 'tool',
+    start: '2026-05',
+    startKind: 'repository-created',
+    status: 'released',
+    techStack: ['Tauri 2', 'Rust', 'SvelteKit', 'Milkdown'],
+    resources: {
+      code: 'https://github.com/Zhong0118/PinNote',
+      demo: 'https://zhong0118.github.io/PinNote/',
+      release: 'https://github.com/Zhong0118/PinNote/releases',
+    },
+    detail: true,
+    homepageOrder: 1,
+  },
+  {
+    id: 'sandglass',
+    name: '流沙 · Sandglass',
+    kind: 'tool',
+    start: '2026-11',
+    startKind: 'repository-created',
+    status: 'released',
+    techStack: ['Tauri 2', 'React 19', 'TypeScript', 'SQLite'],
+    resources: {
+      code: 'https://github.com/Zhong0118/sandglass',
+      demo: 'https://zhong0118.github.io/sandglass/',
+      release: 'https://github.com/Zhong0118/sandglass/releases',
+    },
+    homepageOrder: 2,
+  },
+  {
+    id: 'workstack',
+    name: 'Workstack',
+    kind: 'tool',
+    start: '2026-11',
+    startKind: 'repository-created',
+    status: 'released',
+    techStack: ['Swift 6', 'SwiftUI', 'AppKit'],
+    resources: {
+      code: 'https://github.com/Zhong0118/workstack',
+      demo: 'https://zhong0118.github.io/workstack/',
+      release: 'https://github.com/Zhong0118/workstack/releases',
+    },
+    homepageOrder: 3,
+  },
+  {
+    id: 'neoread',
+    name: 'NeoRead',
+    kind: 'tool',
+    start: '2026-10',
+    startKind: 'repository-created',
+    status: 'released',
+    techStack: ['Electron', 'React', 'TypeScript', 'Go'],
+    resources: {
+      code: 'https://github.com/cynicalight/NeoRead',
+      demo: 'https://neoread.app/',
+    },
+  },
+  {
+    id: 'examsetting',
+    name: 'ExamHub (examSetting)',
+    kind: 'engineering',
+    start: '2024-08',
+    startKind: 'repository-created',
+    techStack: ['Vue 3', 'TypeScript', 'Flask', 'SQLite'],
+    resources: { code: 'https://github.com/Zhong0118/examSetting' },
+  },
   {
     id: 'agentguard-chain',
     name: 'AgentGuard-Chain',
@@ -14,7 +81,6 @@ export const projects: Project[] = [
     techStack: ['Python', 'Streamlit'],
     resources: { code: 'https://github.com/Zhong0118/AgentGuard-Chain' },
     detail: true,
-    homepageOrder: 1,
   },
   {
     id: 'evoteam',
@@ -26,30 +92,6 @@ export const projects: Project[] = [
     techStack: ['Python', 'Pydantic', 'openJiuwen Core', 'SQLite'],
     resources: { code: 'https://github.com/Zhong0118/EvoTeam' },
     detail: true,
-    homepageOrder: 2,
-  },
-  {
-    id: 'pinnote',
-    name: 'PinNote',
-    kind: 'tool',
-    start: '2026-05',
-    startKind: 'repository-created',
-    status: 'released',
-    techStack: ['Tauri 2', 'Rust', 'Svelte 5', 'TypeScript'],
-    resources: {
-      code: 'https://github.com/Zhong0118/PinNote',
-      release: 'https://github.com/Zhong0118/PinNote/releases',
-    },
-    homepageOrder: 3,
-  },
-  {
-    id: 'multi-tenant-crm-builder',
-    name: 'Multi-tenant CRM Builder',
-    kind: 'engineering',
-    start: '2026-08',
-    startKind: 'repository-created',
-    techStack: ['Next.js', 'NestJS', 'Prisma', 'PostgreSQL'],
-    resources: { code: 'https://github.com/Zhong0118/multi-tenant-CRM-builder' },
   },
   {
     id: 'mars',
@@ -78,6 +120,15 @@ export const projects: Project[] = [
     startKind: 'repository-created',
     techStack: ['Python'],
     resources: { code: 'https://github.com/Zhong0118/paper-reader-skill' },
+  },
+  {
+    id: 'multi-tenant-crm-builder',
+    name: 'Multi-tenant CRM Builder',
+    kind: 'engineering',
+    start: '2026-08',
+    startKind: 'repository-created',
+    techStack: ['Next.js', 'NestJS', 'Prisma', 'PostgreSQL'],
+    resources: { code: 'https://github.com/Zhong0118/multi-tenant-CRM-builder' },
   },
   {
     id: 'richeditor',
