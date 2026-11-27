@@ -1,59 +1,85 @@
 import { useEffect, useState } from 'react';
-import { Moon, Sun } from 'lucide-react';
 import { useSite } from '@/site/context';
 
-const STORAGE_KEY = 'theme';
+export type SiteTheme = 'pixel' | 'apple' | 'dark' | 'warm';
 
-function readStored(): string | null {
-  try {
-    return localStorage.getItem(STORAGE_KEY);
-  } catch {
-    return null;
-  }
+const STORAGE_KEY = 'moclab.theme.v2';
+const EVENT_NAME = 'moclab-theme-change';
+const VALID = new Set<SiteTheme>(['pixel', 'apple', 'dark', 'warm']);
+
+const LABELS = {
+  zh: [
+    { id: 'pixel', label: '微像素' },
+    { id: 'apple', label: '苹果白' },
+    { id: 'dark', label: '深空灰' },
+    { id: 'warm', label: '暖雾纸' },
+  ],
+  en: [
+    { id: 'pixel', label: 'Pixel' },
+    { id: 'apple', label: 'Apple' },
+    { id: 'dark', label: 'Dark' },
+    { id: 'warm', label: 'Paper' },
+  ],
+} as const;
+
+function readCurrent(): SiteTheme {
+  if (typeof document === 'undefined') return 'pixel';
+  const current = document.documentElement.dataset.style as SiteTheme | undefined;
+  return current && VALID.has(current) ? current : 'pixel';
 }
 
-function applyTheme(dark: boolean) {
+function applyTheme(style: SiteTheme) {
   const root = document.documentElement;
+  const dark = style === 'dark';
+  root.dataset.style = style;
   root.classList.toggle('dark', dark);
   root.classList.toggle('light', !dark);
 }
 
 /**
- * The first theme is set by the inline head script before paint. This control keeps a stable
- * label and DOM; icons switch through CSS so server and client markup match.
+ * Shared 4-theme pill switcher synced with MocLab (default: pixel / 微像素).
+ * Renders identically on server and client; syncs active state post-mount.
  */
-export function ThemeToggle() {
-  const { t } = useSite();
-  const [dark, setDark] = useState(false);
+export function ThemeToggle({ fullWidth = false }: { fullWidth?: boolean }) {
+  const { locale, t } = useSite();
+  const [style, setStyle] = useState<SiteTheme>('pixel');
+  const items = LABELS[locale];
 
   useEffect(() => {
-    setDark(document.documentElement.classList.contains('dark'));
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = (e: MediaQueryListEvent) => {
-      const stored = readStored();
-      if (stored === 'light' || stored === 'dark') return;
-      applyTheme(e.matches);
-      setDark(e.matches);
-    };
-    media.addEventListener('change', onChange);
-    return () => media.removeEventListener('change', onChange);
+    setStyle(readCurrent());
+    const onSync = () => setStyle(readCurrent());
+    window.addEventListener(EVENT_NAME, onSync);
+    return () => window.removeEventListener(EVENT_NAME, onSync);
   }, []);
 
-  const toggle = () => {
-    const next = !document.documentElement.classList.contains('dark');
+  const choose = (next: SiteTheme) => {
     applyTheme(next);
-    setDark(next);
+    setStyle(next);
     try {
-      localStorage.setItem(STORAGE_KEY, next ? 'dark' : 'light');
+      localStorage.setItem(STORAGE_KEY, next);
     } catch {
-      // Storage unavailable: the choice applies to this page view only.
+      // Storage unavailable: applies to current page view only.
     }
+    window.dispatchEvent(new Event(EVENT_NAME));
   };
 
   return (
-    <button type="button" className="icon-button js-only inline-flex" aria-pressed={dark} aria-label={t.ui.theme.label} onClick={toggle}>
-      <Moon className="theme-icon-light" size={20} strokeWidth={1.85} aria-hidden="true" />
-      <Sun className="theme-icon-dark" size={20} strokeWidth={1.85} aria-hidden="true" />
-    </button>
+    <div
+      className={fullWidth ? 'theme-switcher in-drawer js-only' : 'theme-switcher js-only'}
+      role="group"
+      aria-label={t.ui.theme.label}
+    >
+      {items.map((item) => (
+        <button
+          key={item.id}
+          type="button"
+          className="tbtn"
+          aria-pressed={style === item.id}
+          onClick={() => choose(item.id)}
+        >
+          {item.label}
+        </button>
+      ))}
+    </div>
   );
 }

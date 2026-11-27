@@ -9,10 +9,11 @@ import { projectsPath } from '@/routing/paths';
 import { DUR, EASE, indicatorTransition } from '@/motion';
 import { EmptyState } from './ui';
 
+const SEGS = Array.from({ length: 12 });
+
 /**
- * Skills grouped by area. Selecting a skill shows the public projects that use it and links to the
- * project directory filtered by that skill. The first skill is selected on the server, so the
- * evidence is readable without JavaScript.
+ * Skills grouped by area. Selecting a skill shows the public projects that use it, a factual
+ * 12-segment micro-pixel coverage bar (project count / total public projects), and a filter link.
  */
 export function SkillExplorer({ idPrefix = 'skills' }: { idPrefix?: string }) {
   const { bundle, locale, t } = useSite();
@@ -23,10 +24,12 @@ export function SkillExplorer({ idPrefix = 'skills' }: { idPrefix?: string }) {
 
   const skill = selected ? skillById(bundle, selected) : undefined;
   const evidence = selected ? skillEvidence(bundle, selected) : [];
+  const maxProjects = Math.max(1, bundle.projects.length);
+  const lit = evidence.length ? Math.max(2, Math.round((evidence.length / maxProjects) * 12)) : 0;
 
   return (
     <div className="grid-layout items-start">
-      <div className="col-span-full space-y-5 lg:col-span-7">
+      <div className="card col-span-full space-y-5 lg:col-span-7">
         {bundle.skills.map((g) => (
           <div key={g.id}>
             <h3 id={`${idPrefix}-${g.id}`} className="t-meta font-semibold text-fg-2">
@@ -61,10 +64,13 @@ export function SkillExplorer({ idPrefix = 'skills' }: { idPrefix?: string }) {
 
       <div
         id={`${idPrefix}-evidence`}
-        className="card card-surface col-span-full lg:sticky lg:top-[calc(var(--header-h)+24px)] lg:col-span-5"
+        className="card col-span-full lg:sticky lg:top-[calc(var(--header-h)+24px)] lg:col-span-5"
         aria-live="polite"
       >
-        <p className="t-caption font-semibold text-fg-2">{ui.evidence}</p>
+        <div className="flex items-center justify-between gap-2">
+          <p className="t-caption font-semibold text-fg-2">{ui.evidence}</p>
+          {skill && <span className="sec-badge">{ui.usedIn(evidence.length)}</span>}
+        </div>
         <AnimatePresence mode="wait" initial={false}>
           <m.div
             key={selected ?? 'none'}
@@ -75,10 +81,14 @@ export function SkillExplorer({ idPrefix = 'skills' }: { idPrefix?: string }) {
           >
             {skill ? (
               <>
-                <p className="t-h3 mt-1" lang="en">
+                <p className="t-h3 mt-2" lang="en">
                   {skill.name}
-                  <span className="t-meta ml-2 font-normal text-muted">{ui.usedIn(evidence.length)}</span>
                 </p>
+                <div className="px-segs mt-2.5" aria-hidden="true">
+                  {SEGS.map((_, idx) => (
+                    <i key={idx} className={idx < lit ? 'on' : undefined} />
+                  ))}
+                </div>
                 <ul className="mt-3 space-y-1">
                   {evidence.map((p) => {
                     const target = projectTarget(bundle, locale, p.id)!;

@@ -27,11 +27,8 @@ export function useUrlQuery<T extends object>(parse: (params: URLSearchParams) =
   const hydrated = useHydrated();
   const location = useLocation();
   const navigate = useNavigate();
-  // During hydration the prerendered default state must be reproduced exactly.
   const query = parse(hydrated ? new URLSearchParams(location.search) : EMPTY);
   const update = (patch: Partial<T>) => {
-    // Read the live URL, not this render's query: router updates commit as transitions, so a quick
-    // second change (a key press right after a chip change) could otherwise start from stale state.
     const next = { ...parse(new URLSearchParams(window.location.search)), ...patch };
     navigate({ pathname: location.pathname, search: serializeQuery(next as Record<string, string>, defaults as Record<string, string>), hash: '' }, { replace: true });
   };
@@ -48,7 +45,31 @@ export default function ProjectsPage() {
   const total = bundle.projects.length;
   const filtered = query.type !== 'all' || query.q.trim() !== '';
 
+  const withShot = results.filter((p) => Boolean(p.image));
+  const textOnly = results.filter((p) => !p.image);
+  const splitGrid = query.view === 'grid' && withShot.length > 0 && textOnly.length > 0;
+
   useEffect(() => rememberListUrl('projects', pathname + search), [pathname, search]);
+
+  const renderGrid = (items: typeof results, view: ProjectQuery['view']) => (
+    <ul className={cn('grid-layout', view === 'list' && 'gap-y-3')}>
+      <AnimatePresence mode="popLayout" initial={false}>
+        {items.map((p, i) => (
+          <m.li
+            key={p.id}
+            layout
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1, transition: { duration: DUR.feedback, ease: EASE, delay: stagger(i) } }}
+            exit={{ opacity: 0, scale: 0.98, transition: { duration: DUR.exit, ease: EASE } }}
+            transition={layoutTransition}
+            className={view === 'list' ? 'col-span-full' : 'col-span-full md:col-span-4 lg:col-span-4'}
+          >
+            <ProjectCard project={p} variant={view} headingLevel={2} />
+          </m.li>
+        ))}
+      </AnimatePresence>
+    </ul>
+  );
 
   return (
     <div className="page-wrap">
@@ -94,27 +115,28 @@ export default function ProjectsPage() {
         </div>
       </div>
 
-      <div className="mb-16 mt-5">
+      <div className="mb-16 mt-5 space-y-8">
         {results.length === 0 ? (
           <NoMatch onClear={() => update({ type: 'all', q: '' })} />
+        ) : splitGrid ? (
+          <>
+            <section aria-label={locale === 'zh' ? '界面预览画廊' : 'Visual gallery'}>
+              <div className="mb-3 flex items-center gap-2.5">
+                <p className="t-meta font-bold text-fg">{locale === 'zh' ? '实机界面画廊' : 'Visual gallery'}</p>
+                <span className="sec-badge">GALLERY · {withShot.length}</span>
+              </div>
+              {renderGrid(withShot, 'grid')}
+            </section>
+            <section aria-label={locale === 'zh' ? '研究原型与工程项目' : 'Research & engineering'}>
+              <div className="mb-3 flex items-center gap-2.5">
+                <p className="t-meta font-bold text-fg">{locale === 'zh' ? '研究原型、系统与工具' : 'Research prototypes & tools'}</p>
+                <span className="sec-badge">PROJECTS · {textOnly.length}</span>
+              </div>
+              {renderGrid(textOnly, 'grid')}
+            </section>
+          </>
         ) : (
-          <ul className={cn('grid-layout', query.view === 'list' && 'gap-y-3')}>
-            <AnimatePresence mode="popLayout" initial={false}>
-              {results.map((p, i) => (
-                <m.li
-                  key={p.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.98 }}
-                  animate={{ opacity: 1, scale: 1, transition: { duration: DUR.feedback, ease: EASE, delay: stagger(i) } }}
-                  exit={{ opacity: 0, scale: 0.98, transition: { duration: DUR.exit, ease: EASE } }}
-                  transition={layoutTransition}
-                  className={query.view === 'list' ? 'col-span-full' : 'col-span-full md:col-span-4 lg:col-span-4'}
-                >
-                  <ProjectCard project={p} variant={query.view} headingLevel={2} />
-                </m.li>
-              ))}
-            </AnimatePresence>
-          </ul>
+          renderGrid(results, query.view)
         )}
       </div>
     </div>

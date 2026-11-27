@@ -6,15 +6,21 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
-      // Theme before first paint: explicit choice from storage, otherwise the system preference.
+      // Shared 4-theme init before first paint (default: pixel / 微像素).
       // Only touches <html>, which React does not manage.
       (function () {
         var d = document.documentElement;
+        var VALID = ['pixel', 'apple', 'dark', 'warm'];
         d.classList.add('js');
         var stored = null;
-        try { stored = localStorage.getItem('theme'); } catch (e) {}
-        var dark = stored === 'dark' || (stored !== 'light' && !!window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        d.classList.add(dark ? 'dark' : 'light');
+        try { stored = localStorage.getItem('moclab.theme.v2'); } catch (e) {}
+        var q = null;
+        try { q = new URLSearchParams(location.search).get('theme'); } catch (e) {}
+        var style = VALID.indexOf(q) !== -1 ? q : VALID.indexOf(stored) !== -1 ? stored : 'pixel';
+        var dark = style === 'dark';
+        d.dataset.style = style;
+        d.classList.toggle('dark', dark);
+        d.classList.toggle('light', !dark);
         window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { d.classList.add('theme-ready'); }); });
       })();
     </script>

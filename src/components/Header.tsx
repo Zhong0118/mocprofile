@@ -52,7 +52,6 @@ interface NavItem {
   key: ModuleId;
   label: string;
   to: string;
-  /** Path prefix (without locale) that marks this item as current. */
   match: string;
 }
 
@@ -67,7 +66,6 @@ export function Header() {
   const headerRef = useRef<HTMLElement>(null);
 
   const other = locale === 'zh' ? 'en' : 'zh';
-  // Same entity, same filters, same place on the page.
   const anchor = active ? `#${active}` : hash;
   const languageHref = switchLocalePath(pathname, other, search, anchor);
 
@@ -131,59 +129,67 @@ export function Header() {
   return (
     <header ref={headerRef} className="site-header">
       <div className="page-wrap header-bar flex items-center justify-between gap-3">
-        <Link to={homePath(locale)} className="brand">
-          {bundle.person.displayName}
-        </Link>
-        <div className="flex items-center gap-1 lg:gap-4">
-          <nav aria-label={ui.nav.label} className="hidden lg:block">
-            <ul className="flex items-center gap-1">
-              {renderItems(false)}
-              {blog && (
-                <li>
-                  <a href={blog} className="nav-item">
-                    <span className="nav-label">
-                      {ui.nav.blog}
-                      <ArrowUpRight size={15} strokeWidth={1.85} aria-hidden="true" />
-                      <span className="sr-only">{ui.nav.external}</span>
-                    </span>
-                  </a>
-                </li>
-              )}
-            </ul>
-          </nav>
-          <div className="flex items-center" role="group" aria-label={ui.nav.tools}>
-            <Link
-              to={languageHref}
-              className="icon-button lang-link"
-              hrefLang={other === 'zh' ? 'zh-CN' : 'en'}
-              lang={other === 'zh' ? 'zh-CN' : 'en'}
-              aria-label={ui.languageSwitch.label}
-            >
-              {ui.languageSwitch.target}
-            </Link>
-            <ThemeToggle />
-            <span className="flex lg:hidden">
-              <button
-                ref={buttonRef}
-                type="button"
-                className="icon-button js-only inline-flex"
-                aria-expanded={open}
-                aria-controls="mobile-nav"
-                aria-label={open ? ui.nav.menuClose : ui.nav.menuOpen}
-                onClick={() => setOpen((v) => !v)}
-              >
-                {open ? (
-                  <X size={20} strokeWidth={1.85} aria-hidden="true" />
-                ) : (
-                  <Menu size={20} strokeWidth={1.85} aria-hidden="true" />
-                )}
-              </button>
+        <div className="flex items-center gap-3">
+          <Link to={homePath(locale)} className="brand">
+            <span className="brand-mark" aria-hidden="true">
+              M
             </span>
-          </div>
+            <span>{bundle.person.displayName}</span>
+          </Link>
+          {blog && (
+            <div className="dual-switch hidden xl:inline-flex" aria-label={locale === 'zh' ? '双站切换' : 'Site switch'}>
+              <a href={blog} className="ds-item">
+                {locale === 'zh' ? 'MocLab 博客' : 'MocLab Blog'}
+                <ArrowUpRight size={12} strokeWidth={2} aria-hidden="true" />
+              </a>
+              <Link to={homePath(locale)} className="ds-item on" aria-current="true">
+                {locale === 'zh' ? 'Academic 主页' : 'Academic'}
+              </Link>
+            </div>
+          )}
+        </div>
+
+        <nav aria-label={ui.nav.label} className="nav-pill-bar hidden lg:block">
+          <ul className="flex items-center gap-0.5">{renderItems(false)}</ul>
+        </nav>
+
+        <div className="flex items-center gap-2" role="group" aria-label={ui.nav.tools}>
+          <span className="hidden lg:inline-flex">
+            <ThemeToggle />
+          </span>
+          <Link
+            to={languageHref}
+            className="lang-pill"
+            hrefLang={other === 'zh' ? 'zh-CN' : 'en'}
+            lang={other === 'zh' ? 'zh-CN' : 'en'}
+            aria-label={ui.languageSwitch.label}
+          >
+            {ui.languageSwitch.target}
+          </Link>
+          <span className="flex lg:hidden">
+            <button
+              ref={buttonRef}
+              type="button"
+              className="icon-button js-only inline-flex"
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              aria-label={open ? ui.nav.menuClose : ui.nav.menuOpen}
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? (
+                <X size={20} strokeWidth={1.85} aria-hidden="true" />
+              ) : (
+                <Menu size={20} strokeWidth={1.85} aria-hidden="true" />
+              )}
+            </button>
+          </span>
         </div>
       </div>
       <div id="mobile-nav" className="menu-panel" data-open={open}>
         <div>
+          <div className="page-wrap pb-2 pt-2">
+            <ThemeToggle fullWidth />
+          </div>
           <nav aria-label={ui.nav.label}>
             <ul className="page-wrap grid gap-1 pb-4 pt-1">
               {renderItems(true)}

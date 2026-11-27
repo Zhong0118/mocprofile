@@ -21,7 +21,7 @@ export function useProjectMeta(project: Project): string[] {
 
 /**
  * Project card. The title link covers the whole card (one main action); code / release links sit
- * above it as separate actions, so links are never nested.
+ * above it as separate actions, so links are never nested. Shows real app screenshots when present.
  */
 export function ProjectCard({
   project,
@@ -72,11 +72,35 @@ export function ProjectCard({
       className={cn(
         'card card-interactive h-full',
         variant === 'feature' && 'card-surface',
-        list && 'md:grid md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)_auto] md:items-start md:gap-6',
+        list && 'md:grid md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)_auto] md:items-start md:gap-6',
         className,
       )}
     >
+      {!list && project.image && (
+        <div className="card-shot">
+          <img
+            src={project.image.src}
+            width={project.image.width}
+            height={project.image.height}
+            alt={text?.imageAlt ?? project.name}
+            loading="eager"
+          />
+        </div>
+      )}
+
       <div className="min-w-0">
+        {list && project.image && (
+          <div className="mb-3 aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-sm)] border border-border bg-surface">
+            <img
+              src={project.image.src}
+              width={project.image.width}
+              height={project.image.height}
+              alt={text?.imageAlt ?? project.name}
+              className="h-full w-full object-cover object-top"
+              loading="lazy"
+            />
+          </div>
+        )}
         <p className="t-eyebrow">{eyebrow}</p>
         <H className={cn('mt-1.5', variant === 'feature' ? 't-h2' : 't-h3')} lang="en">
           {title}
@@ -87,12 +111,12 @@ export function ProjectCard({
       <div className={cn('min-w-0', list ? 'mt-3 md:mt-0' : 'mt-3')}>
         <p className={variant === 'feature' ? 't-body text-fg-2' : 't-small text-fg-2'}>{text?.summary}</p>
         {variant === 'feature' && implemented?.list && (
-          <div className="mt-5">
+          <div className="mt-4">
             <p className="t-caption flex flex-wrap items-center gap-2 text-muted">
               <span className="badge">{ui.detail.sectionKind.implemented}</span>
               {implemented.source && ui.detail.source(implemented.source.label, formatDate(implemented.source.retrievedAt, locale))}
             </p>
-            <ul className="t-small mt-2.5 grid gap-x-6 gap-y-1.5 text-fg-2 md:grid-cols-2">
+            <ul className="t-small mt-2 grid gap-x-6 gap-y-1 text-fg-2 md:grid-cols-2">
               {implemented.list.slice(0, 4).map((item) => (
                 <li key={item} className="relative pl-4 before:absolute before:left-0 before:top-[0.7em] before:size-1.5 before:rounded-full before:bg-accent">
                   {item}
@@ -102,8 +126,8 @@ export function ProjectCard({
           </div>
         )}
         {variant === 'feature' && text?.schematic && (
-          <figure className="mt-5">
-            <figcaption className="t-caption mb-2.5 flex flex-wrap items-center gap-2 text-muted">
+          <figure className="mt-4">
+            <figcaption className="t-caption mb-2 flex flex-wrap items-center gap-2 text-muted">
               <span className="badge badge-neutral">{ui.project.schematic}</span>
               {text.schematic.caption}
             </figcaption>
@@ -116,7 +140,7 @@ export function ProjectCard({
         )}
       </div>
 
-      <div className={cn('flex flex-wrap items-center justify-between gap-x-4 gap-y-3', list ? 'mt-4 md:mt-0 md:flex-col md:items-end' : 'mt-auto pt-5')}>
+      <div className={cn('flex flex-wrap items-center justify-between gap-x-4 gap-y-3', list ? 'mt-4 md:mt-0 md:flex-col md:items-end' : 'mt-auto pt-4')}>
         <TagList items={project.techStack ?? []} max={list ? 4 : 3} />
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           {main && (
@@ -130,7 +154,7 @@ export function ProjectCard({
             </span>
           )}
           {secondary.map((a) => (
-            <a key={a.href} href={a.href} className="card-action plain-link t-meta inline-flex min-h-11 items-center text-fg-2">
+            <a key={a.href} href={a.href} className="card-action plain-link t-meta inline-flex min-h-10 items-center text-fg-2">
               {a.label}
             </a>
           ))}

@@ -110,6 +110,21 @@ function ProjectCase({ id }: { id: string }) {
             )}
           </div>
         </div>
+        {project.image && (
+          <figure className="mac-win mt-6">
+            <div className="mac-bar">
+              <span lang="en" className="font-semibold text-fg-2">{project.name}</span>
+              <span>{project.techStack?.slice(0, 3).join(' · ')}</span>
+            </div>
+            <img
+              src={project.image.src}
+              width={project.image.width}
+              height={project.image.height}
+              alt={text.imageAlt ?? project.name}
+              className="block max-h-[460px] w-full object-cover object-top"
+            />
+          </figure>
+        )}
       </header>
 
       <div className="grid-layout mt-10 lg:mt-12">

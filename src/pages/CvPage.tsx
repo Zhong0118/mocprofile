@@ -15,11 +15,11 @@ import NotFoundPage from './NotFoundPage';
 /** CV section. Empty sections keep a compact empty state on screen and are left out of print. */
 function CvSection({ id, title, empty, children }: { id: string; title: string; empty?: boolean; children?: ReactNode }) {
   return (
-    <section id={id} data-section aria-labelledby={`${id}-title`} className={cn('cv-section mt-10', empty && 'print-hide')}>
+    <section id={id} data-section aria-labelledby={`${id}-title`} className={cn('cv-section mt-9', empty && 'print-hide')}>
       <h2 id={`${id}-title`} className="t-h3 border-b border-border pb-2">
         {title}
       </h2>
-      <div className="mt-5 space-y-6">{empty ? <EmptyState /> : children}</div>
+      <div className="mt-4 space-y-5">{empty ? <EmptyState /> : children}</div>
     </section>
   );
 }
@@ -41,10 +41,11 @@ export default function CvPage() {
   const otherLocale: Locale = locale === 'zh' ? 'en' : 'zh';
   const pdf = cv.pdf?.[locale];
   const otherPdf = !pdf ? cv.pdf?.[otherLocale] : undefined;
+  const allAcademicEmpty = education.length === 0 && work.length === 0 && publications.length === 0 && awards.length === 0;
 
   return (
     <article className="page-wrap">
-      <div className="page-top mx-auto mb-20 max-w-[52rem]">
+      <div className="card mx-auto my-8 mb-16 max-w-[54rem] p-6 sm:p-10">
         <header>
           <p className="t-eyebrow">{ui.cv.title}</p>
           <h1 className="t-h1 mt-1">{person.displayName}</h1>
@@ -70,19 +71,19 @@ export default function CvPage() {
             ])}
           />
           <div className="no-print mt-4 flex flex-wrap items-center gap-3">
-            <button type="button" className="btn btn-secondary js-only inline-flex" onClick={() => window.print()}>
-              <Printer size={18} strokeWidth={1.75} aria-hidden="true" />
+            <button type="button" className="btn btn-primary js-only inline-flex" onClick={() => window.print()}>
+              <Printer size={17} strokeWidth={1.75} aria-hidden="true" />
               {ui.cv.print}
             </button>
             {pdf && (
               <a href={pdf.href} className="btn btn-secondary" type="application/pdf">
-                <Download size={18} strokeWidth={1.75} aria-hidden="true" />
+                <Download size={17} strokeWidth={1.75} aria-hidden="true" />
                 {ui.cv.downloadPdf}
               </a>
             )}
             {otherPdf && (
               <a href={otherPdf.href} className="btn btn-secondary" type="application/pdf" hrefLang={otherLocale === 'zh' ? 'zh-CN' : 'en'}>
-                <Download size={18} strokeWidth={1.75} aria-hidden="true" />
+                <Download size={17} strokeWidth={1.75} aria-hidden="true" />
                 {ui.cv.downloadOtherLanguagePdf}
               </a>
             )}
@@ -90,28 +91,34 @@ export default function CvPage() {
           <p className="t-caption mt-3 text-muted">{ui.cv.updatedAt(formatDate(cv.updatedAt, locale))}</p>
         </header>
 
-        <CvSection id="education" title={ui.cv.education} empty={education.length === 0}>
-          {education.map((e) => (
-            <ExperienceEntry key={e.id} item={e} />
-          ))}
-        </CvSection>
-        <CvSection id="experience" title={ui.cv.experience} empty={work.length === 0}>
-          {work.map((e) => (
-            <ExperienceEntry key={e.id} item={e} />
-          ))}
-        </CvSection>
-        <CvSection id="publications" title={ui.cv.publications} empty={publications.length === 0}>
-          {publications.map((p) => (
-            <PublicationEntry key={p.id} pub={p} showFigure={false} />
-          ))}
-        </CvSection>
+        {/* Show real projects, skills, and repositories immediately above the fold */}
+        {!allAcademicEmpty && (
+          <>
+            <CvSection id="education" title={ui.cv.education} empty={education.length === 0}>
+              {education.map((e) => (
+                <ExperienceEntry key={e.id} item={e} />
+              ))}
+            </CvSection>
+            <CvSection id="experience" title={ui.cv.experience} empty={work.length === 0}>
+              {work.map((e) => (
+                <ExperienceEntry key={e.id} item={e} />
+              ))}
+            </CvSection>
+            <CvSection id="publications" title={ui.cv.publications} empty={publications.length === 0}>
+              {publications.map((p) => (
+                <PublicationEntry key={p.id} pub={p} showFigure={false} />
+              ))}
+            </CvSection>
+          </>
+        )}
+
         <CvSection id="projects" title={ui.cv.projects} empty={projects.length === 0}>
           {projects.map((p) => (
             <ProjectEntry key={p.id} project={p} />
           ))}
         </CvSection>
         <CvSection id="skills" title={ui.cv.skills} empty={bundle.skills.length === 0}>
-          <dl className="space-y-1.5">
+          <dl className="space-y-2">
             {bundle.skills.map((g) => (
               <div key={g.id} className="t-small timeline-item cv-entry">
                 <dt className="text-muted">{t.skillGroups[g.id]}</dt>
@@ -132,11 +139,33 @@ export default function CvPage() {
             ))}
           </ul>
         </CvSection>
-        <CvSection id="awards" title={ui.cv.awards} empty={awards.length === 0}>
-          {awards.map((a) => (
-            <AwardEntry key={a.id} award={a} />
-          ))}
-        </CvSection>
+
+        {allAcademicEmpty ? (
+          <div className="print-hide mt-10 grid gap-4 border-t border-border pt-6 sm:grid-cols-2">
+            <section id="education" data-section aria-labelledby="education-title" className="space-y-2">
+              <h2 id="education-title" className="t-h4">{ui.cv.education}</h2>
+              <EmptyState />
+            </section>
+            <section id="experience" data-section aria-labelledby="experience-title" className="space-y-2">
+              <h2 id="experience-title" className="t-h4">{ui.cv.experience}</h2>
+              <EmptyState />
+            </section>
+            <section id="publications" data-section aria-labelledby="publications-title" className="space-y-2">
+              <h2 id="publications-title" className="t-h4">{ui.cv.publications}</h2>
+              <EmptyState />
+            </section>
+            <section id="awards" data-section aria-labelledby="awards-title" className="space-y-2">
+              <h2 id="awards-title" className="t-h4">{ui.cv.awards}</h2>
+              <EmptyState />
+            </section>
+          </div>
+        ) : (
+          <CvSection id="awards" title={ui.cv.awards} empty={awards.length === 0}>
+            {awards.map((a) => (
+              <AwardEntry key={a.id} award={a} />
+            ))}
+          </CvSection>
+        )}
       </div>
     </article>
   );

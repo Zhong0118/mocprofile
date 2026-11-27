@@ -17,6 +17,7 @@ export const projects: Project[] = [
       demo: 'https://zhong0118.github.io/PinNote/',
       release: 'https://github.com/Zhong0118/PinNote/releases',
     },
+    image: { src: '/images/inkpin-center.png', width: 1440, height: 900 },
     detail: true,
     homepageOrder: 1,
   },
@@ -33,6 +34,7 @@ export const projects: Project[] = [
       demo: 'https://zhong0118.github.io/sandglass/',
       release: 'https://github.com/Zhong0118/sandglass/releases',
     },
+    image: { src: '/images/sandglass-today.webp', width: 1600, height: 1000 },
     homepageOrder: 2,
   },
   {
@@ -62,6 +64,7 @@ export const projects: Project[] = [
       code: 'https://github.com/cynicalight/NeoRead',
       demo: 'https://neoread.app/',
     },
+    image: { src: '/images/neoread-pdf-bilingual.webp', width: 1600, height: 1000 },
   },
   {
     id: 'examsetting',
@@ -71,6 +74,7 @@ export const projects: Project[] = [
     startKind: 'repository-created',
     techStack: ['Vue 3', 'TypeScript', 'Flask', 'SQLite'],
     resources: { code: 'https://github.com/Zhong0118/examSetting' },
+    image: { src: '/images/examhub-workbench.png', width: 1440, height: 900 },
   },
   {
     id: 'agentguard-chain',
@@ -129,6 +133,7 @@ export const projects: Project[] = [
     startKind: 'repository-created',
     techStack: ['Next.js', 'NestJS', 'Prisma', 'PostgreSQL'],
     resources: { code: 'https://github.com/Zhong0118/multi-tenant-CRM-builder' },
+    image: { src: '/images/crm-dashboard.png', width: 1440, height: 900 },
   },
   {
     id: 'richeditor',

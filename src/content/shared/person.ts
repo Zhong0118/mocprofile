@@ -5,6 +5,7 @@ export const person: Person = {
   id: 'zhong0118',
   displayName: 'mocX',
   handle: 'Zhong0118',
+  avatar: { src: '/images/mocx-avatar.webp', width: 192, height: 192 },
   links: {
     github: 'https://github.com/Zhong0118',
     blog: 'https://www.moclab.top',

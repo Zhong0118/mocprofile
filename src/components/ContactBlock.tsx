@@ -40,11 +40,19 @@ export function ContactBlock() {
         ))}
       </ul>
       {blog && blog.items.length > 0 && (
-        <div className="col-span-full lg:col-span-7">
-          <h3 className="t-meta font-semibold text-fg-2">{ui.blog.title}</h3>
-          <ul className="mt-2 divide-y divide-border border-y border-border">
-            {blog.items.map((post) => (
-              <li key={post.url} className="py-3">
+        <div className="card col-span-full lg:col-span-7">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="t-meta font-semibold text-fg-2">{ui.blog.title}</h3>
+            {person.links.blog && (
+              <a href={person.links.blog} className="plain-link t-caption inline-flex items-center gap-1">
+                {ui.resources.blog}
+                <ArrowUpRight size={13} strokeWidth={1.85} aria-hidden="true" />
+              </a>
+            )}
+          </div>
+          <ul className="mt-3 divide-y divide-border/20 border-t border-border/20">
+            {blog.items.slice(0, 4).map((post) => (
+              <li key={post.url} className="py-2.5">
                 <a href={post.url} className="plain-link t-small font-medium text-fg">
                   {post.title}
                 </a>
