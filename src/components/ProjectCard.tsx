@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { Project } from '@/content/types';
-import { formatDate, projectDateLabel } from '@/content/selectors';
+import { projectDateLabel } from '@/content/selectors';
 import { cn } from '@/lib/utils';
 import { useSite } from '@/site/context';
 import { entryAnchor, projectActions } from '@/site/links';
@@ -114,7 +114,6 @@ export function ProjectCard({
           <div className="mt-4">
             <p className="t-caption flex flex-wrap items-center gap-2 text-muted">
               <span className="badge">{ui.detail.sectionKind.implemented}</span>
-              {implemented.source && ui.detail.source(implemented.source.label, formatDate(implemented.source.retrievedAt, locale))}
             </p>
             <ul className="t-small mt-2 grid gap-x-6 gap-y-1 text-fg-2 md:grid-cols-2">
               {implemented.list.slice(0, 4).map((item) => (

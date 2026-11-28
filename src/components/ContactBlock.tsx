@@ -1,13 +1,14 @@
-import { ArrowUpRight, BookOpen, FolderGit2 } from 'lucide-react';
+import { ArrowUpRight, BookOpen, FolderGit2, Mail } from 'lucide-react';
 import { formatDate } from '@/content/selectors';
 import { useSite } from '@/site/context';
 
-/** Public contact routes only (GitHub, blog). No form, no email unless one is published in person.email. */
+/** Public contact routes only (email if published in person.email, GitHub, blog). No form. */
 export function ContactBlock() {
   const { bundle, locale, t } = useSite();
   const ui = t.ui;
   const { person, blog } = bundle;
   const routes = [
+    person.email && { href: `mailto:${person.email}`, label: ui.resources.email, detail: person.email, icon: Mail },
     person.links.github && { href: person.links.github, label: ui.resources.github, detail: `github.com/${person.handle ?? ''}`, icon: FolderGit2 },
     person.links.blog && { href: person.links.blog, label: ui.resources.blog, detail: person.links.blog.replace(/^https:\/\//, ''), icon: BookOpen },
   ].filter(Boolean) as { href: string; label: string; detail: string; icon: typeof FolderGit2 }[];
@@ -15,13 +16,6 @@ export function ContactBlock() {
   return (
     <div className="grid-layout items-start">
       <ul className="col-span-full grid gap-3 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-        {person.email && (
-          <li>
-            <a href={`mailto:${person.email}`} className="card card-interactive t-small break-url">
-              {person.email}
-            </a>
-          </li>
-        )}
         {routes.map((r) => (
           <li key={r.href}>
             <div className="card card-interactive flex-row items-center gap-3">
@@ -34,7 +28,7 @@ export function ContactBlock() {
                   {r.detail}
                 </p>
               </div>
-              <ArrowUpRight size={18} strokeWidth={1.85} aria-hidden="true" className="shrink-0 text-muted" />
+              {!r.href.startsWith('mailto:') && <ArrowUpRight size={18} strokeWidth={1.85} aria-hidden="true" className="shrink-0 text-muted" />}
             </div>
           </li>
         ))}

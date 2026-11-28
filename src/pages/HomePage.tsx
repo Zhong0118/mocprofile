@@ -12,10 +12,9 @@ import {
 } from '@/content/selectors';
 import type { ModuleId } from '@/content/types';
 import { useSite } from '@/site/context';
-import { aboutPath, cvPath, projectsPath, publicationsPath, repositoriesPath } from '@/routing/paths';
+import { cvPath, projectsPath, publicationsPath, repositoriesPath } from '@/routing/paths';
 import { projectTarget } from '@/site/links';
 import { ResearchMap } from '@/components/ResearchMap';
-import { DirectionCards } from '@/components/DirectionCards';
 import { ProjectCard } from '@/components/ProjectCard';
 import { PublicationEntry } from '@/components/PublicationEntry';
 import { SkillExplorer } from '@/components/SkillExplorer';
@@ -74,16 +73,6 @@ function Hero() {
 
           <p className="t-body text-fg-2">{t.person.intro}</p>
 
-          <ul className="flex flex-wrap gap-2" aria-label={ui.hero.directionsLabel}>
-            {bundle.directions.map((d) => (
-              <li key={d.id}>
-                <Link to={`#direction-${d.id}`} className="tag tag-accent h-8 px-3 text-[0.84rem] hover:text-accent-hover">
-                  {t.directions[d.id].label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-
           <div className="flex flex-wrap items-center gap-3 pt-1">
             {isModuleEnabled(bundle, 'projects') && (
               <Link to={projectsPath(locale)} className="btn btn-primary">
@@ -112,9 +101,12 @@ function Hero() {
           </div>
         </div>
 
-        <div className="col-span-full lg:col-span-5">
-          <ResearchMap />
-        </div>
+        {/* The hero map is the home page's only "research directions" block; the full cards live on /about/#research. */}
+        {isModuleEnabled(bundle, 'research') && (
+          <section id="research" data-section aria-label={ui.hero.directionsLabel} className="col-span-full lg:col-span-5">
+            <ResearchMap />
+          </section>
+        )}
       </div>
     </section>
   );
@@ -134,7 +126,7 @@ export default function HomePage() {
   const pubs = homepagePublications(bundle);
   const experience = homepageExperience(bundle);
   const awards = allAwards(bundle);
-  const allThreeEmpty = pubs.length === 0 && experience.length === 0 && awards.length === 0;
+  const bothEmpty = pubs.length === 0 && awards.length === 0;
 
   return (
     <div className="page-wrap">
@@ -191,12 +183,6 @@ export default function HomePage() {
         </ModuleSection>
       )}
 
-      {on('research') && (
-        <ModuleSection id="research" title={ui.modules.research} lead={ui.moduleLead.research} action={{ label: ui.more.about, to: aboutPath(locale) }}>
-          <DirectionCards />
-        </ModuleSection>
-      )}
-
       {on('skills') && (
         <ModuleSection id="skills" title={ui.modules.skills} lead={ui.moduleLead.skills}>
           <SkillExplorer idPrefix="home-skills" />
@@ -224,9 +210,23 @@ export default function HomePage() {
         </ModuleSection>
       )}
 
-      {/* When publications / experience / awards are all empty, fold them into one sleek 3-column status card
-          while keeping every anchor (#publications, #experience, #awards), title, and empty-state declaration intact. */}
-      {allThreeEmpty && on('publications') && on('experience') && on('awards') ? (
+      {on('experience') && (
+        <ModuleSection id="experience" title={ui.modules.experience}>
+          {experience.length ? (
+            <div className="space-y-6">
+              {experience.map((e) => (
+                <ExperienceEntry key={e.id} item={e} />
+              ))}
+            </div>
+          ) : (
+            <EmptyState />
+          )}
+        </ModuleSection>
+      )}
+
+      {/* Publications and awards: when both are empty, fold them into one compact status card
+          (anchors, titles and the empty-state line stay); otherwise each gets a full section. */}
+      {bothEmpty && on('publications') && on('awards') ? (
         <div className="module">
           <div className="card compact-status">
             <section id="publications" data-section aria-labelledby="publications-title" className="status-cell">
@@ -238,12 +238,6 @@ export default function HomePage() {
                   {ui.more.publications}
                 </Link>
               </div>
-              <EmptyState />
-            </section>
-            <section id="experience" data-section aria-labelledby="experience-title" className="status-cell">
-              <h2 id="experience-title" className="t-h4">
-                {ui.modules.experience}
-              </h2>
               <EmptyState />
             </section>
             <section id="awards" data-section aria-labelledby="awards-title" className="status-cell">
@@ -270,19 +264,6 @@ export default function HomePage() {
                     </li>
                   ))}
                 </ol>
-              ) : (
-                <EmptyState />
-              )}
-            </ModuleSection>
-          )}
-          {on('experience') && (
-            <ModuleSection id="experience" title={ui.modules.experience}>
-              {experience.length ? (
-                <div className="space-y-6">
-                  {experience.map((e) => (
-                    <ExperienceEntry key={e.id} item={e} />
-                  ))}
-                </div>
               ) : (
                 <EmptyState />
               )}

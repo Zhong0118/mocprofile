@@ -18,7 +18,11 @@ export function ExperienceEntry({ item }: { item: Experience }) {
       </p>
       <div className="min-w-0">
         <h3 className="t-h4">{text.role}</h3>
-        <MetaLine items={[text.organization, text.degree, text.field, t.ui.experience.kind[item.kind]].filter((x): x is string => Boolean(x))} />
+        <MetaLine
+          items={[text.organization, text.degree, text.field, item.kind === 'education' ? undefined : t.ui.experience.kind[item.kind]].filter(
+            (x): x is string => Boolean(x),
+          )}
+        />
         {text.description && <p className="t-small measure mt-1.5">{text.description}</p>}
         {text.highlights && (
           <ul className="t-small mt-1.5 list-disc space-y-1 pl-5 marker:text-muted">

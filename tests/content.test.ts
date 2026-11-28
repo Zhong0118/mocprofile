@@ -34,13 +34,18 @@ describe('production content', () => {
     }
   });
 
-  it('does not invent publications, experience or awards, and publishes no email', () => {
+  it('lists only owner-confirmed records and the one published email', () => {
     expect(content.publications).toEqual([]);
-    expect(content.experience).toEqual([]);
+    // Education confirmed by the owner (2026-11): BJUT software engineering 2021–2025, BUPT graduate 2025–present.
+    expect(content.experience.map((e) => [e.id, e.kind, e.start, e.end])).toEqual([
+      ['bupt-graduate', 'education', '2025', 'present'],
+      ['bjut-undergraduate', 'education', '2021', '2025'],
+    ]);
     expect(content.awards).toEqual([]);
-    expect(content.person.email).toBeUndefined();
-    // No address of any kind in the published content (the author's private address must never appear).
-    expect(JSON.stringify(content)).not.toMatch(/[\w.+-]+@[\w-]+\.[\w.]+/);
+    expect(content.person.email).toBe('Zx21372128@163.com');
+    // No other address anywhere in the published content.
+    const addresses = JSON.stringify(content).match(/[\w.+-]+@[\w-]+\.[\w.]+/g) ?? [];
+    expect(new Set(addresses)).toEqual(new Set(['Zx21372128@163.com']));
   });
 
   it('keeps one repository per owned project and only verified licenses', () => {

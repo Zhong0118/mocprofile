@@ -23,8 +23,8 @@ describe('server rendering', () => {
     expect(html).toContain('mocX');
     for (const id of MODULE_ANCHORS) expect(html).toContain(`id="${id}"`);
     expect(html).not.toMatch(/opacity:\s*0[;"]/);
-    // Empty modules stay, with the compact empty state.
-    expect(count(html, /暂未列出公开条目/g)).toBe(3);
+    // Empty modules stay, with the compact empty state (publications and awards; experience now has education).
+    expect(count(html, /暂未列出公开条目/g)).toBe(2);
   });
 
   it('shows the same modules for a bundle with no entries at all', () => {
@@ -160,7 +160,7 @@ describe('isolated content intake (in memory, nothing written to disk)', () => {
 
   it('leaves the production bundle untouched', () => {
     expect(content.publications).toEqual([]);
-    expect(content.experience).toEqual([]);
+    expect(content.experience.map((e) => e.id)).toEqual(['bupt-graduate', 'bjut-undergraduate']);
     expect(content.awards).toEqual([]);
   });
 });

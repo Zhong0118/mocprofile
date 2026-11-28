@@ -9,7 +9,6 @@ import { projectsPath } from '@/routing/paths';
 import { DUR, EASE, indicatorTransition } from '@/motion';
 import { EmptyState } from './ui';
 
-const SEGS = Array.from({ length: 12 });
 
 /**
  * Skills grouped by area. Selecting a skill shows the public projects that use it, a factual
@@ -24,8 +23,6 @@ export function SkillExplorer({ idPrefix = 'skills' }: { idPrefix?: string }) {
 
   const skill = selected ? skillById(bundle, selected) : undefined;
   const evidence = selected ? skillEvidence(bundle, selected) : [];
-  const maxProjects = Math.max(1, bundle.projects.length);
-  const lit = evidence.length ? Math.max(2, Math.round((evidence.length / maxProjects) * 12)) : 0;
 
   return (
     <div className="grid-layout items-start">
@@ -84,11 +81,6 @@ export function SkillExplorer({ idPrefix = 'skills' }: { idPrefix?: string }) {
                 <p className="t-h3 mt-2" lang="en">
                   {skill.name}
                 </p>
-                <div className="px-segs mt-2.5" aria-hidden="true">
-                  {SEGS.map((_, idx) => (
-                    <i key={idx} className={idx < lit ? 'on' : undefined} />
-                  ))}
-                </div>
                 <ul className="mt-3 space-y-1">
                   {evidence.map((p) => {
                     const target = projectTarget(bundle, locale, p.id)!;

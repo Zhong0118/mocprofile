@@ -41,12 +41,11 @@ export const en: LocaleContent = {
     },
     moduleLead: {
       research: 'Three areas covered by the public projects, each linked to repositories you can inspect.',
-      projects:
-        'Local-first Mac tools, open-source contributions, research prototypes and engineering projects. Dates are GitHub repository creation months, not the actual project periods.',
-      skills: 'Only technologies used in public projects, without proficiency levels. Select one to see where it is used.',
-      repositories: 'Public non-fork repositories under Zhong0118 backing the projects above (upstream collaborations are linked from their project cards).',
+      projects: 'Local-first Mac tools, open-source contributions, research prototypes and engineering projects.',
+      skills: 'Technologies used in public projects. Select one to see where it is used.',
+      repositories: 'GitHub repositories behind the projects above.',
       cv: 'The online CV uses the same data as this site and prints on A4.',
-      contact: 'For now, reach me through GitHub or the MocLab blog.',
+      contact: 'Reach me by email, on GitHub, or through the MocLab blog.',
     },
     emptyState: 'No public entries listed',
     noMatch: {
@@ -153,7 +152,7 @@ export const en: LocaleContent = {
       projects: 'Project',
     },
     skills: {
-      evidence: 'Evidence',
+      evidence: 'Used in',
       evidenceHint: 'Select a technology to see the public projects that use it.',
       usedIn: (n) => (n === 1 ? '1 project' : `${n} projects`),
       filterProjects: (skill) => `Filter the project directory by “${skill}”`,
@@ -518,7 +517,10 @@ Offline: Trigger → EvolutionManager → Attribution → Mutation → Candidate
     },
     richeditor: { summary: 'China Software Cup entry: an intelligent rich-text editor for writing, study and office work.' },
   },
-  experience: {},
+  experience: {
+    'bupt-graduate': { role: 'Graduate student', organization: 'Beijing University of Posts and Telecommunications' },
+    'bjut-undergraduate': { role: 'Undergraduate', organization: 'Beijing University of Technology', field: 'Software Engineering' },
+  },
   awards: {},
   skillGroups: {
     languages: 'Languages',

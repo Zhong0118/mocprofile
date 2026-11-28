@@ -137,15 +137,10 @@ export function Header() {
             <span>{bundle.person.displayName}</span>
           </Link>
           {blog && (
-            <div className="dual-switch hidden xl:inline-flex" aria-label={locale === 'zh' ? '双站切换' : 'Site switch'}>
-              <a href={blog} className="ds-item">
-                {locale === 'zh' ? 'MocLab 博客' : 'MocLab Blog'}
-                <ArrowUpRight size={12} strokeWidth={2} aria-hidden="true" />
-              </a>
-              <Link to={homePath(locale)} className="ds-item on" aria-current="true">
-                {locale === 'zh' ? 'Academic 主页' : 'Academic'}
-              </Link>
-            </div>
+            <a href={blog} className="site-link hidden xl:inline-flex">
+              {locale === 'zh' ? 'MocLab 博客' : 'MocLab Blog'}
+              <ArrowUpRight size={12} strokeWidth={2} aria-hidden="true" />
+            </a>
           )}
         </div>
 

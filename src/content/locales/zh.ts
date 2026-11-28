@@ -41,11 +41,11 @@ export const zh: LocaleContent = {
     },
     moduleLead: {
       research: '公开项目覆盖的三个方向，每个方向都对应可查看的仓库。',
-      projects: '本地优先桌面工具、开源协作、研究原型与工程项目。日期为 GitHub 仓库创建月份，不代表项目真实起止时间。',
-      skills: '只列出在公开项目中用到的技术，不标熟练度。选择一项可查看对应项目。',
-      repositories: '本人名下与公开项目对应的仓库（不含 fork，参与维护的上游项目见项目卡片），不展示 star 数。',
+      projects: '本地优先桌面工具、开源协作、研究原型与工程项目。',
+      skills: '公开项目里用到的技术，选一项查看对应项目。',
+      repositories: '与上面项目对应的 GitHub 仓库。',
       cv: '在线简历与本站使用同一份数据，可直接打印为 A4。',
-      contact: '目前通过 GitHub 和 MocLab 博客联系。',
+      contact: '邮件、GitHub 或 MocLab 博客都可以联系到我。',
     },
     emptyState: '暂未列出公开条目',
     noMatch: {
@@ -152,7 +152,7 @@ export const zh: LocaleContent = {
       projects: '对应项目',
     },
     skills: {
-      evidence: '使用证据',
+      evidence: '用到它的项目',
       evidenceHint: '选择一项技术，查看用到它的公开项目。',
       usedIn: (n) => `${n} 个项目`,
       filterProjects: (skill) => `在项目目录中筛选“${skill}”`,
@@ -509,7 +509,10 @@ Dashboard`,
     'multi-tenant-crm-builder': { summary: '把散落在 Excel 中的业务流程变成带账号、权限和统计的在线 CRM。' },
     richeditor: { summary: '中国软件杯参赛项目：面向写作、学习和办公的智能富文本编辑器。' },
   },
-  experience: {},
+  experience: {
+    'bupt-graduate': { role: '研究生', organization: '北京邮电大学' },
+    'bjut-undergraduate': { role: '本科', organization: '北京工业大学', field: '软件工程' },
+  },
   awards: {},
   skillGroups: {
     languages: '编程语言',

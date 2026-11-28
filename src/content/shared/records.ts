@@ -19,9 +19,12 @@ export const site: SiteConfig = {
 // status and a primary source (see docs/content-intake.md).
 export const publications: Publication[] = [];
 
-// No confirmed education / research / internship / employment records with dates yet.
-// Do not infer a degree from the affiliation line.
-export const experience: Experience[] = [];
+// Education confirmed by the owner (2026-11). Research / internship / employment: none listed yet.
+// Do not infer a degree type beyond what the owner stated.
+export const experience: Experience[] = [
+  { id: 'bupt-graduate', kind: 'education', start: '2025', end: 'present' },
+  { id: 'bjut-undergraduate', kind: 'education', start: '2021', end: '2025' },
+];
 
 // No confirmed awards. A competition entry is not an award; add one only with a public result.
 export const awards: Award[] = [];

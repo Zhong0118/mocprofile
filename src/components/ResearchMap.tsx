@@ -4,7 +4,7 @@ import { AnimatePresence, m } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { useSite } from '@/site/context';
 import { projectTarget } from '@/site/links';
-import { homePath } from '@/routing/paths';
+import { aboutPath } from '@/routing/paths';
 import { DUR, EASE, indicatorTransition } from '@/motion';
 
 const DIRECTION_PREVIEW: Record<string, { src: string; zhAlt: string; enAlt: string }> = {
@@ -56,7 +56,7 @@ export function ResearchMap() {
   return (
     <div className="card h-full justify-between gap-4">
       <div className="flex items-center justify-between gap-2">
-        <p className="t-caption font-semibold text-fg-2">{ui.mapLabel}</p>
+        <h2 className="t-caption font-semibold text-fg-2">{t.ui.modules.research}</h2>
         <span className="sec-badge">0{selected + 1} / 0{directions.length}</span>
       </div>
 
@@ -116,7 +116,7 @@ export function ResearchMap() {
                   )
                 );
               })}
-              <Link to={`${homePath(locale)}#research`} className="t-meta ml-auto inline-flex min-h-8 items-center gap-1 text-fg-2 hover:text-accent">
+              <Link to={`${aboutPath(locale)}#research`} className="t-meta ml-auto inline-flex min-h-8 items-center gap-1 text-fg-2 hover:text-accent">
                 {ui.viewAllInDirection}
                 <ArrowRight size={14} strokeWidth={1.85} aria-hidden="true" />
               </Link>
