@@ -132,7 +132,22 @@ export function Header() {
         <div className="flex items-center gap-3">
           <Link to={homePath(locale)} className="brand">
             <span className="brand-mark" aria-hidden="true">
-              M
+              <svg className="brand-mark-svg" viewBox="0 0 64 64" width="28" height="28">
+                <g transform="rotate(-4 32 32)">
+                  <rect className="bm-shadow" x="10.5" y="11" width="46" height="46" rx="9.5" />
+                  <rect className="bm-card" x="7.5" y="7.5" width="46" height="46" rx="9.5" strokeWidth="2.6" />
+                  <g
+                    transform="translate(30.5, 30.5) scale(0.255) translate(-100, -100)"
+                    fill="none"
+                    strokeWidth="22"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path className="bm-left" d="M 52 138 V 66 L 100 116" />
+                    <path className="bm-right" d="M 148 138 V 66 L 122 93" />
+                  </g>
+                </g>
+              </svg>
             </span>
             <span>{bundle.person.displayName}</span>
           </Link>

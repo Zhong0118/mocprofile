@@ -310,18 +310,31 @@ html.js .no-js-only { display: none !important; }
 }
 .brand:hover { color: var(--accent); }
 .brand-mark {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border: var(--border-w) solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--accent);
-  color: var(--accent-contrast);
-  box-shadow: var(--shadow-btn);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  transition: transform var(--dur-hover) var(--ease);
+}
+.brand:hover .brand-mark { transform: rotate(3deg) scale(1.04); }
+.brand-mark-svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+  overflow: visible;
+}
+.brand-mark-svg .bm-shadow { fill: #18181b; }
+.brand-mark-svg .bm-card { fill: #ffffff; stroke: #18181b; }
+.brand-mark-svg .bm-left { stroke: #18181b; }
+.brand-mark-svg .bm-right { stroke: #1d4ed8; }
+html.dark .brand-mark-svg .bm-shadow { fill: #090b10; stroke: rgba(255, 255, 255, 0.18); stroke-width: 1.2; }
+html.dark .brand-mark-svg .bm-card { fill: #111827; stroke: rgba(255, 255, 255, 0.34); stroke-width: 2.2; }
+html.dark .brand-mark-svg .bm-left { stroke: #f8fafc; }
+html.dark .brand-mark-svg .bm-right { stroke: #60a5fa; }
+@media (prefers-reduced-motion: reduce) {
+  .brand:hover .brand-mark { transform: none; }
 }
 
 .site-link {
